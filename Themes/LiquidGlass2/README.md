@@ -136,7 +136,7 @@ controlStyles:
       - // "DND" button at Top of Notification Panel
   - target: Windows.UI.Xaml.Controls.Primitives.ToggleButton#DoNotDisturbButton > Windows.UI.Xaml.Controls.Grid@CommonStates > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
-      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="#40B0B0B0" TintSaturation="1.5"/>
+      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="#50C3C3C3" TintSaturation="1.5"/>
       - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3" TintSaturation="1.5"/>
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.18" />
       - Background@Disabled:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.12" />
@@ -147,7 +147,7 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
       - CornerRadius=13
-      - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.18" />
+      - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
       - // Conntrols Bg, border, etc of "DND" button at Top of Notification Panel
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > TextBlock#NoNotificationsTextBlock
@@ -422,7 +422,7 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.3" />
       - CornerRadius=45
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#45D9D9D9" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.02" /><GradientStop Color="#1A292929" Offset="0.2" /><GradientStop Color="#10393939" Offset="0.75" /><GradientStop Color="#453A3A3A" Offset="0.85" /><GradientStop Color="#655A5A5A" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D9D9D9" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.02" /><GradientStop Color="#1A292929" Offset="0.2" /><GradientStop Color="#10393939" Offset="0.75" /><GradientStop Color="#453A3A3A" Offset="0.85" /><GradientStop Color="#65A0A0A0" Offset="1" /></LinearGradientBrush>
       - Height=Auto
   - target: Grid#ControlCenterRegion
     styles:
@@ -755,7 +755,7 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.25" />
       - Margin=0,0,0,11
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40D3D3D3" Offset="0.0" /><GradientStop Color="#40303030" Offset="0.1" /><GradientStop Color="#40303030" Offset="0.9" /><GradientStop Color="#40D3D3D3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#40303030" Offset="0.1" /><GradientStop Color="#40303030" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
       - Grid.Row=0
       - VerticalAlignment=Top
       - // Main layer behind media control popup
@@ -845,9 +845,9 @@ controlStyles:
     styles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
-      - CornerRadius=30
+      - CornerRadius=40
       - Margin=-1,0,-1,0
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#100F0F0F"/>
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#100F0F0F" TintSaturation="1.3" />
   - target: Border#ToastBackgroundBorder2
     styles:
       - Background:=$Glass
@@ -874,11 +874,27 @@ controlStyles:
       - // Another one of the targets for a few of the whitish highlights that appears when you hover over anything (from taskbar apps) inside jump list popup
   - target: MenuFlyoutPresenter
     styles:
+      - CornerRadius={{MenuHyt==``?23:MenuHyt>200?max(35,min(45,MenuHyt*0.1)):MenuHyt>=80?max(32.5,min(42.5,MenuHyt*0.1625)):max(23,min(26,MenuHyt*0.2875))}}
+  - target: Windows.UI.Xaml.Controls.MenuFlyoutPresenter > Windows.UI.Xaml.Controls.Border
+    styles:
+      - ActualHeight=>MenuHyt
       - Background:=$GlassDark
       - BorderThickness=$BorderThickness
-      - CornerRadius=$CornerRadius
+      - CornerRadius={{MenuHyt==``?23:MenuHyt>200?max(35,min(45,MenuHyt*0.1)):MenuHyt>=80?max(32.5,min(42.5,MenuHyt*0.1625)):max(23,min(26,MenuHyt*0.2875))}}
       - Padding=4,4,4,4
       - BorderBrush:=$BorderBrush
+  - target: Windows.UI.Xaml.Controls.MenuFlyoutItem, Windows.UI.Xaml.Controls.ToggleMenuFlyoutItem, Windows.UI.Xaml.Controls.MenuFlyoutSubItem
+    styles:
+      - CornerRadius=15
+  - target: ActionCenter.SeeMoreLessView#SeeMoreLessViewInstance > Button#SeeMoreLessButton > ContentPresenter#ContentPresenter
+    styles:
+      - CornerRadius=10
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#80303030" TintSaturation="1.5" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderThickness:=1
+  - target: ActionCenter.NotificationListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter > ActionCenter.FlexibleItemView > Grid#MainGrid > Grid#ItemGrid > ActionCenter.NotificationContentView#NotificationContentView > Grid#ContentGrid > Grid#TitleGrid > ActionCenter.ExpandButtonView#ExpandButtonView
+    styles:
+      - // Leftover
   - target: Windows.UI.Xaml.Controls.ToolTip > Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
       - Background:=$GlassDark
