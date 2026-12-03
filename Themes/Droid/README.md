@@ -1,6 +1,6 @@
 # Droid theme for Windows 11 Notification Center Styler
 
-**Author**:[Deepak Balaraman](https://github.com/DeepakBalaraman) · [dpakb.com](https://dpakb.com)
+**Author**: [Deepak Balaraman](https://github.com/DeepakBalaraman) · [dpakb.com](https://dpakb.com)
 
 ![Droid theme preview screenshot](screenshot.png)
 
@@ -47,18 +47,20 @@ one loses as much radius as the gap between them.
 | `CardRadius`                                   | Cards inside a panel: notifications, page content, media, toasts, jump lists, menus |
 | `TileRadius`                                   | Corner radius of the quick settings tiles                                           |
 | `InnerRadius`                                  | Album art, jump list rows and list item highlights inside a card                    |
-| `PillRadius`                                   | Radius used for sliders, buttons and menu items                                     |
+| `PillRadius`                                   | Radius used for buttons and menu items                                              |
 | `Sheet`                                        | Blur and tint of the panel background                                               |
 | `Card` / `CardSoft`                            | Fills of the notification cards, media controls and jump lists                      |
 | `Tile` / `TileHover` / `TilePressed`           | Fill of a tile that is off                                                          |
 | `AccentFill` / `AccentHover` / `AccentPressed` | Fill of the media play button and of the split chevron when the tile is on          |
 | `Track` / `SliderFill`                         | Unfilled slider track and the filled part of the slider                             |
 
-## Installation
+## Manual installation
 
-1. Open the Windows 11 Notification Center Styler mod in Windhawk.
-2. Go to the Settings tab and switch to "Textual mode".
-3. Paste the content below into the text box and click "Save settings".
+The theme styles can be imported manually. To do that, follow these steps:
+
+* Open the Windows 11 Notification Center Styler mod in Windhawk.
+* Go to the "Settings" tab and select "Textual mode".
+* Copy the content below to the text box and click "Save settings".
 
 <details>
 <summary>Content to import (click to expand)</summary>
@@ -160,15 +162,18 @@ controlStyles:
     styles:
       - CornerRadius=$InnerRadius
       - BorderThickness=0
-  - target: Grid#FocusGrid > Button, Grid#FocusGrid > Grid > Button, Grid#FocusGrid > StackPanel > Button, Grid#FocusGrid > Grid > StackPanel > Button
+  - target: Grid#FocusGrid > * > Button
     styles:
       - CornerRadius=$PillRadius
       - BorderThickness=0
       - Background:=$Tile
-  - target: Grid#FocusGrid > Button > Grid@CommonStates > Border#BackgroundBorder, Grid#FocusGrid > Grid > Button > Grid@CommonStates > Border#BackgroundBorder, Grid#FocusGrid > StackPanel > Button > Grid@CommonStates > Border#BackgroundBorder
+  - target: Grid#FocusGrid > * > Button > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=$PillRadius
       - BorderThickness=0
+  - target: Grid#FocusControlGrid > Button, Grid#FocusControlGrid > Button > ContentPresenter#ContentPresenter
+    styles:
+      - CornerRadius=12
   - target: Grid#ControlCenterRegion
     styles:
       - Background:=$Sheet
@@ -343,16 +348,13 @@ controlStyles:
       - Width=38
       - Height=38
       - Margin=6,0,6,0
-  - target: RepeatButton#PreviousButton > ContentPresenter#ContentPresenter@CommonStates, RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
+  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > ContentPresenter#ContentPresenter@CommonStates, Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background@Normal=Transparent
       - Background@PointerOver:=$Overlay
       - Background@Pressed:=$AccentPressed
       - BorderThickness=0
       - CornerRadius=$PillRadius
-      - Width=36
-      - Height=36
-      - Margin=4,0,4,0
   - target: ActionCenter.FlexibleToastView#FlexibleNormalToastView
     styles:
       - Background=Transparent
@@ -447,11 +449,11 @@ controlStyles:
     styles:
       - BorderThickness=0
       - CornerRadius=16
-  - target: Button#BackButton, Windows.UI.Xaml.Controls.Button#BackButton
+  - target: Button#BackButton
     styles:
       - BorderThickness=0
       - CornerRadius=$PillRadius
-  - target: Button#BackButton > Grid@CommonStates > Border#BackgroundBorder, Windows.UI.Xaml.Controls.Button#BackButton > Grid@CommonStates > Border#BackgroundBorder, Button#BackButton > ContentPresenter > Grid@CommonStates > Border#BackgroundBorder
+  - target: Button#BackButton > Grid@CommonStates > Border#BackgroundBorder, Button#BackButton > ContentPresenter > Grid@CommonStates > Border#BackgroundBorder
     styles:
       - BorderThickness=0
       - CornerRadius=$PillRadius
