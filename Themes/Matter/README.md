@@ -204,7 +204,8 @@ controlStyles:
       - Margin = 0
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
-      - Visibility = 1
+      - Width = 0
+      - Opacity = 0
   - target: Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion
     styles:
       - Height=Auto

@@ -227,7 +227,8 @@ controlStyles:
       - Margin=0,-10,0,10
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
-      - Visibility=Collapsed
+      - Width=0
+      - Opacity=0
   - target: Button#VolumeL2Button
     styles:
       - CornerRadius=$PillRadius

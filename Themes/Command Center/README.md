@@ -242,7 +242,6 @@ controlStyles:
       - Fill:=$OverlayColor
       - RadiusY=3
       - RadiusX=3
-      - Margin=0,0,18,0
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
     styles:
       - Height=10
@@ -252,7 +251,8 @@ controlStyles:
       - Fill:=$AccentColor
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
-      - Visibility=1
+      - Width=0
+      - Opacity=0
   - target: Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion
     styles:
       - Height=Auto
