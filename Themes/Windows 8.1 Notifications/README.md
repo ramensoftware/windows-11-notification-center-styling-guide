@@ -1,4 +1,4 @@
-# Windows 8.1 Notifications Skin for Windows 11 Notification Center Styler
+# Windows 8.1 Notifications theme for Windows 11 Notification Center Styler
 
 **Author**: [babamohammed2022](https://github.com/babamohammed2022)
 
@@ -26,7 +26,7 @@ To import the theme styles manually, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-# Windows 8.1 Notifications Skin for Windows 10/11
+# Windows 8.1 Notifications for Windows 10/11
 # Custom styles for Windows 11 Notification Center Styler.
 # Theme=None: this is a custom configuration, not a built-in theme.
 # Reference image: about 385 x 90 image pixels. XAML dimensions are logical

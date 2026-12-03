@@ -116,7 +116,7 @@ Notification Center Styler mod. The following themes are available:
 | [OS26 Tahoe Glass](Themes/OS26%20Tahoe%20Glass/README.md) | [![OS26 Tahoe Glass](Themes/OS26%20Tahoe%20Glass/screenshot-small.png)](Themes/OS26%20Tahoe%20Glass/screenshot.png)
 | [Command Center](Themes/Command%20Center/README.md) | [![Command Center](Themes/Command%20Center/screenshot-small.png)](Themes/Command%20Center/screenshot.png)
 | [Droid](Themes/Droid/README.md) | [![Droid](Themes/Droid/screenshot-small.png)](Themes/Droid/screenshot.png)
-| [Windows 8.1 Notifications Skin](Themes/Windows%208.1%20Notifications%20Skin/README.md) | [![Windows 8.1 Notifications Skin](Themes/Windows%208.1%20Notifications%20Skin/screenshot-small.png)](Themes/Windows%208.1%20Notifications%20Skin/screenshot.png)
+| [Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/README.md) | [![Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/screenshot-small.png)](Themes/Windows%208.1%20Notifications/screenshot.png)
 
 ## Style examples
 
