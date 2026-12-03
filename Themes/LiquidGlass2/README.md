@@ -2,26 +2,16 @@
 
 **Author**: [MohsinHasan](https://github.com/mohsinhasanpc)
 
----
-
-### Requirements
-
-* [Windows 11 Notification Center Styler](https://windhawk.net/mods/windows-11-notification-center-styler)
-
----
-
 > [!NOTE]
-> Windows version theme is based on : 26300.10075
-> Might cause some issues on older versions.
+> Windows version theme is based on: 26300.10075,
+> might cause some issues on older versions.
 
-### Notification Center
+## Notification Center
 
 ![Control Center](screenshotcontrolcenter.png)
 ![Notification Center](screenshotnotificationcenter.png)
 ![Empty / DND Notification Center](screenshotdndnotificationcenter.png)
 ![Notification Popups](screenshotnotifications.png)
-
----
 
 ## Theme selection
 
@@ -110,7 +100,7 @@ controlStyles:
       - Margin=10,10,10,5
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60C0C0C0" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.8" /><GradientStop Color="#60C0C0C0" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
-      - // Top "Notification" headin at very top of notification panel
+      - // Top "Notification" heading at very top of notification panel
   - target: Button#ClearAll
     styles:
       - AccessKey=x
@@ -149,7 +139,7 @@ controlStyles:
       - CornerRadius=13
       - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
-      - // Conntrols Bg, border, etc of "DND" button at Top of Notification Panel
+      - // Controls Bg, border, etc of "DND" button at Top of Notification Panel
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > TextBlock#NoNotificationsTextBlock
     styles:
       - RenderTransform:=<ScaleTransform ScaleX="1.25" ScaleY="1.25" />
@@ -442,7 +432,7 @@ controlStyles:
       - CornerRadius=24
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1"><GradientStop Color="#40D3D3D3" Offset="0.0" /><GradientStop Color="#2C696969" Offset="0.3" /><GradientStop Color="#40303030" Offset="0.45" /><GradientStop Color="#40303030" Offset="0.55" /><GradientStop Color="#2C696969" Offset="0.7" /><GradientStop Color="#40C1C1C1" Offset="1" /></LinearGradientBrush>
-      - // Controls border & corner radius of button in action center like "Wifi", Blueetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
+      - // Controls border & corner radius of button in action center like "Wifi", Bluetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
   - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background@Normal:=$TurnedOffBg
@@ -495,7 +485,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Grid#SliderContainer
     styles:
       - Margin=0,-4,0,0
-      - // the container that control both the volume & brightnes slider
+      - // the container that control both the volume & brightness slider
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
       - Height=20
@@ -560,7 +550,7 @@ controlStyles:
     styles:
       - Margin=0,0,8,0
       - CornerRadius=18
-      - // No change visisble anywhere
+      - // No change visible anywhere
   - target: Windows.UI.Xaml.Controls.Button[AutomationProperties.AutomationId=Microsoft.QuickAction.Battery]
     styles:
       - Margin=0
@@ -710,7 +700,7 @@ controlStyles:
   - target: NetworkUX.View.SettingsListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
-      - // Control the whitish highligght that appear on wifi options inside wifi's expanded section
+      - // Control the whitish highlight that appear on wifi options inside wifi's expanded section
   - target: DevicesFlowUI.View.NoKeyboardFocusListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
@@ -727,12 +717,12 @@ controlStyles:
       - RadiusY=8
       - RadiusX=8
       - Margin=0,0,0,0
-      - // the knob that appears inside the same toggle when that quick setting is tunred off
+      - // the knob that appears inside the same toggle when that quick setting is turned off
   - target: Windows.UI.Xaml.Controls.Border#SwitchKnobOn
     styles:
       - CornerRadius=9
       - RenderTransform:=<TranslateTransform X="5" Y="0" />
-      - // the knob that appears inside the same toggle when that quick setting is tunred on
+      - // the knob that appears inside the same toggle when that quick setting is turned on
   - target: Windows.UI.Xaml.Shapes.Rectangle#SwitchKnobBounds
     styles:
       - RadiusX=10
