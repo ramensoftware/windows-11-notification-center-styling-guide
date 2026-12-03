@@ -1,6 +1,6 @@
-# Droid
+# Droid theme for Windows 11 Notification Center Styler
 
-By [Deepak Balaraman](https://github.com/DeepakBalaraman) · [dpakb.com](https://dpakb.com)
+**Author**:[Deepak Balaraman](https://github.com/DeepakBalaraman) · [dpakb.com](https://dpakb.com)
 
 ![Droid theme preview screenshot](screenshot.png)
 
@@ -26,6 +26,33 @@ The theme is built for dark mode and was tested on Windows 11 25H2.
   will not apply.
 - The slider thumb is hidden on purpose. If you would rather have it back,
   delete the `HorizontalThumb` target.
+
+## Customizing
+
+Colours and corner radii live in the "Style constants" section, so the look can
+be adjusted without touching the styles.
+
+The radii are built so nested corners stay concentric: an element inside another
+one loses as much radius as the gap between them.
+
+- `PanelRadius` 28 for the sheets
+- `CardRadius` 22 for cards inside a sheet (28 minus a 6px gap)
+- `TileRadius` 20 for the quick settings tiles
+- `InnerRadius` 16 for rows and artwork inside a card (22 minus a 6px gap)
+- `PillRadius` 999 for anything that should be a capsule
+
+| Constant                                       | What it changes                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `PanelRadius`                                  | Corner radius of the notification center, the calendar and the quick settings panel |
+| `CardRadius`                                   | Cards inside a panel: notifications, page content, media, toasts, jump lists, menus |
+| `TileRadius`                                   | Corner radius of the quick settings tiles                                           |
+| `InnerRadius`                                  | Album art, jump list rows and list item highlights inside a card                    |
+| `PillRadius`                                   | Radius used for sliders, buttons and menu items                                     |
+| `Sheet`                                        | Blur and tint of the panel background                                               |
+| `Card` / `CardSoft`                            | Fills of the notification cards, media controls and jump lists                      |
+| `Tile` / `TileHover` / `TilePressed`           | Fill of a tile that is off                                                          |
+| `AccentFill` / `AccentHover` / `AccentPressed` | Fill of the media play button and of the split chevron when the tile is on          |
+| `Track` / `SliderFill`                         | Unfilled slider track and the filled part of the slider                             |
 
 ## Installation
 
@@ -443,32 +470,4 @@ controlStyles:
       - CornerRadius=$PillRadius
       - BorderThickness=0
 ```
-
 </details>
-
-## Customizing
-
-Colours and corner radii live in the "Style constants" section, so the look can
-be adjusted without touching the styles.
-
-The radii are built so nested corners stay concentric: an element inside another
-one loses as much radius as the gap between them.
-
-- `PanelRadius` 28 for the sheets
-- `CardRadius` 22 for cards inside a sheet (28 minus a 6px gap)
-- `TileRadius` 20 for the quick settings tiles
-- `InnerRadius` 16 for rows and artwork inside a card (22 minus a 6px gap)
-- `PillRadius` 999 for anything that should be a capsule
-
-| Constant                                       | What it changes                                                                     |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `PanelRadius`                                  | Corner radius of the notification center, the calendar and the quick settings panel |
-| `CardRadius`                                   | Cards inside a panel: notifications, page content, media, toasts, jump lists, menus |
-| `TileRadius`                                   | Corner radius of the quick settings tiles                                           |
-| `InnerRadius`                                  | Album art, jump list rows and list item highlights inside a card                    |
-| `PillRadius`                                   | Radius used for sliders, buttons and menu items                                     |
-| `Sheet`                                        | Blur and tint of the panel background                                               |
-| `Card` / `CardSoft`                            | Fills of the notification cards, media controls and jump lists                      |
-| `Tile` / `TileHover` / `TilePressed`           | Fill of a tile that is off                                                          |
-| `AccentFill` / `AccentHover` / `AccentPressed` | Fill of the media play button and of the split chevron when the tile is on          |
-| `Track` / `SliderFill`                         | Unfilled slider track and the filled part of the slider                             |
