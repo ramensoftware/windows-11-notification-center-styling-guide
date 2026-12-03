@@ -91,7 +91,7 @@ controlStyles:
       - Visibility=Collapsed
   # These are the two parent types seen in the normal and expanded toast
   # templates. Leave their existing grid placement intact.
-  - target: 'StackPanel#AuxAreaPanel, Grid#AuxAreaPanel'
+  - target: 'ActionCenter.ToastCenterPage > * > StackPanel#AuxAreaPanel, ActionCenter.ToastCenterPage > * > Grid#AuxAreaPanel'
     styles:
       - Visibility=Visible
       - Opacity=1
@@ -109,7 +109,7 @@ controlStyles:
     styles:
       - Visibility=Collapsed
   # Track the image container's visibility for text alignment.
-  - target: Grid#ImageGrid
+  - target: 'ActionCenter.ToastCenterPage > * > Grid#ImageGrid'
     styles:
       - Visibility=>Win81ImageGridVisibility
       - Margin=0
@@ -120,19 +120,19 @@ controlStyles:
       - BorderThickness=0
   # Keep the image 90 x 90 logical units and shift its border upward.
   # Layout and clipping depend on the Windows toast template.
-  - target: Border#StandardImageBorder
+  - target: 'ActionCenter.ToastCenterPage > * > Border#StandardImageBorder'
     styles:
       - Margin=0,-24,0,0
       - Padding=0
       - CornerRadius=0
       - Width=90
       - Height=90
-  - target: Image#StandardImage
+  - target: 'ActionCenter.ToastCenterPage > * > Image#StandardImage'
     styles:
       - Stretch=UniformToFill
       - Width=90
       - Height=90
-  - target: Ellipse#PersonableImage
+  - target: 'ActionCenter.ToastCenterPage > * > Windows.UI.Xaml.Shapes.Ellipse#PersonableImage'
     styles:
       - Width=0
       - Height=0
@@ -142,7 +142,7 @@ controlStyles:
       # Visible=0: shift text upward when the image grid is visible.
       # Collapsed=1 or unavailable: preserve the no-image layout.
       - 'Margin=19,{{Win81ImageGridVisibility == 0 ? -24 : 0}},19,0'
-  - target: 'StackPanel#MainContent > TextBlock#TitleText, StackPanel#MainContent > TextBlock#Title2'
+  - target: 'StackPanel#MainContent > TextBlock#Title, StackPanel#MainContent > TextBlock#Title2'
     styles:
       - Foreground=White
       - Opacity=1
@@ -162,7 +162,7 @@ controlStyles:
       - Foreground=White
       - Opacity=1
       - FontSize=14
-  - target: Button#VerbButton
+  - target: 'ActionCenter.ToastCenterPage > * > Button#VerbButton'
     styles:
       - BorderBrush=White
       - BorderThickness=1
