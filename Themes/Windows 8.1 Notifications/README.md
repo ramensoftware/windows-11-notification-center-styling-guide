@@ -28,7 +28,6 @@ To import the theme styles manually, follow these steps:
 ```yaml
 # Windows 8.1 Notifications for Windows 10/11
 # Custom styles for Windows 11 Notification Center Styler.
-# Theme=None: this is a custom configuration, not a built-in theme.
 # Reference image: about 385 x 90 image pixels. XAML dimensions are logical
 # units and can be scaled by Windows DPI. The actual toast window placement
 # is controlled by Windows or the separate Customize Windows notifications
@@ -37,7 +36,6 @@ To import the theme styles manually, follow these steps:
 # Uses selectors documented by the Windows 11 Notification Center styling
 # guide (LayerMicaUI / Densy).
 # Best effort: element names, template states and scaling vary by Windows build.
-theme: ''
 styleConstants:
   - 'Win81Background=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark3}" />'
   - 'Win81Border=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" />'
@@ -169,9 +167,5 @@ controlStyles:
       - BorderBrush=White
       - BorderThickness=1
       - CornerRadius=0
-
-themeResourceVariables:
-  - ''
 ```
-
 </details>
