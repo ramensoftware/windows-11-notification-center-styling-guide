@@ -359,7 +359,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ![Media Tall](tall.png)
 
-- Mostly based on [**AromaKitsune's Windows XAML Styles**](https://github.com/AromaKitsune/Windows-XAML-Styles#further-configuration) and [**TranslucentShell**](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/tree/main/Themes/TranslucentShell) with a few tweaks. It's a pretty common layout, and looks nice, so why not? :D
+- Mostly based on [**AromaKitsune's Windows XAML Styles**](https://github.com/AromaKitsune/Windows-XAML-Styles) and [**TranslucentShell**](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/tree/main/Themes/TranslucentShell) with a few tweaks. It's a pretty common layout, and looks nice, so why not? :D
 
 <details>
 <summary>Content to import (click to expand)</summary>
