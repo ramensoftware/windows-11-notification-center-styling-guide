@@ -1,6 +1,6 @@
 # LiquidMinimal theme for Windows 11 Notification Center Styler
 
-A sculpted obsidian liquid-glass theme for Windows 11 Control Center (Quick Settings), Notification Center, Calendar, Media Controls, Jump Lists, and Toast Notifications (CornerRadius=24) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide) and [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide) themes.
+A sculpted obsidian liquid-glass theme for Windows 11 Control Center (Quick Settings), Notification Center, Calendar, Media Controls, Jump Lists, and Toast Notifications (CornerRadius=24) that dynamically adapts to your Windows 11 accent color (SystemAccentColor -> Obsidian gradient). Designed as part of the unified **LiquidMinimal** suite alongside the companion [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/pull/739) and [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/pull/488) themes.
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
