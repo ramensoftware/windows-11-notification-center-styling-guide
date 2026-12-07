@@ -186,11 +186,16 @@ controlStyles:
       - RadiusY=6
       - Height=15
       - Margin=0,-8,0,8
+      - // [The first 28px cover the start of the shifted volume fill]
+      - Fill:=<LinearGradientBrush MappingMode="Absolute" StartPoint="0,0" EndPoint="28,0"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="1" /><GradientStop Color="{ThemeResource ControlStrongFillColorDefault}" Offset="1" /></LinearGradientBrush>
   - target: ScrollViewer > ScrollContentPresenter > Border > ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > Grid#ControlCenterRegion > ControlCenter.ControlCenterView#ControlCenterView > Grid#RootGrid > Grid#L1Grid > ContentControl#SlidersGroup > ContentPresenter > GridView#RootGridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > GridViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > ContentControl > ContentPresenter > ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > ControlCenter.AsyncSlider > Grid > Grid#SliderContainer > Grid#HorizontalTemplate > Rectangle#HorizontalDecreaseRect
     styles:
       - RadiusX=6
       - RadiusY=6
       - Margin=0,-8,0,8
+      - // [Volume fill, shifted to end at the thumb's center]
+      - Fill:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" />
+      - RenderTransform:=<TranslateTransform X="22" />
   - target: ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > Grid#ControlCenterRegion > ControlCenter.ControlCenterView#ControlCenterView > Grid#RootGrid > Grid#L1Grid > ContentControl#SlidersGroup > ContentPresenter > GridView#RootGridView > Border 
     styles:
       - Background:=transparent
