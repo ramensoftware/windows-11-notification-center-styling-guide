@@ -332,22 +332,13 @@ I didn't know how to fix these. I couldn't find the correct target names, or I'm
 		- Notifications with image attachment don't animate correctly.
 		- Notification elements (e.g. Text box) entrance plays only once.
 	- Some notification elements might not be styled or animated.
-	- The "Send" / Buddy button next to texbox sometimes doesn't match the theme.
 - **Jump lists:** Jump lists (e.g. Right-click on taskbar program buttons) don't feature animations.
 
 <br>
 
-## Theme selection
-
-The theme is integrated into the mod and can be selected directly from the mod's settings:
-
-* Open the Windows 11 Notification Center Styler mod in Windhawk.
-* Go to the "Settings" tab.
-* Select the theme and save the settings.
-
 ## Manual installation
 
-The theme styles can also be imported manually. To do that, follow these steps:
+The theme styles can be imported manually. To do that, follow these steps:
 
 * Open the Windows 11 Notification Center Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
@@ -371,7 +362,6 @@ styleConstants:
   - FadeSpeed=0:0:0.200
   - lumiBackground=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource CardStrokeColorDefaultSolid}" TintOpacity="0.0" TintLuminosityOpacity="1.0" TintSaturation="1.0" NoiseDensity="1.0" NoiseOpacity="0.1" />
   - lumiBackground2=<WindhawkBlur BlurAmount="15" TintColor="#00000000" />
-  - lumiAccentColor=<SolidColorBrush Color="{ThemeResource LumiAccent}" />
   - wcr=20
   - mcr=15
   - bcr=10
@@ -472,14 +462,11 @@ controlStyles:
       - BorderBrush@Disabled:=$bn
       - BackgroundSizing=InnerBorderEdge
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
-# Next Media Button Margins
-# NOTE: Fixes the button partially disappearing during click animation
+# Next Media Button
+# NOTE: The margin fixes the button partially disappearing during click animation
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Margin=0,0,5,0
-# Next Media Button
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
-    styles:
       - Width=50
       - Height=40
       - CornerRadius=$bcr
@@ -507,10 +494,11 @@ controlStyles:
     styles:
       - Background:=$t
       - BorderBrush:=$t
-# Action Center Main Page Footer Border Remove
+# Action Center Main Page Footer Border Remove / Footer Custom Position
   - target: Grid#FooterGrid
     styles:
       - BorderBrush:=$t
+      - RenderTransform:=<TranslateTransform Y="-9" />
 # Action Center Other Pages Header Background Overlay
   - target: ControlCenter.FrameWithContentChanged#L2Frame > ContentPresenter > ControlCenter.FullScreenPage#FullScreenPageControl > ContentControl#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader
     styles:
@@ -577,7 +565,7 @@ controlStyles:
 # Action Center Main Page Settings Button Custom Position
   - target: ItemsControl#RightFooter
     styles:
-      - RenderTransform:=<TranslateTransform X="-2" Y="-9" />
+      - RenderTransform:=<TranslateTransform X="-2" />
 # Action Center Main Page Settings Button
   - target: Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -858,7 +846,7 @@ controlStyles:
       - Background@Normal:=$bn
       - Background@PointerOver:=$bh
       - Background@Pressed:=$bp
-      - BorderBrush@Disabled:=$bn
+      - Background@Disabled:=$bn
       - BorderThickness=$bbt
       - BorderBrush@Normal:=$bn
       - BorderBrush@PointerOver:=$bbb
@@ -936,6 +924,11 @@ controlStyles:
       - BorderBrush:=$bb
       - CornerRadius=$wcr
       - Shadow:=
+# Notification Toast Corner Radius
+# NOTE: Rounds the hero image at the top of the toast to match the background
+  - target: Grid#RevealGrid, Grid#RevealGrid2
+    styles:
+      - CornerRadius=$wcr
 # Notification Toast Icon
   - target: Grid#ToastTitleBar > Border#AppLogoBorder
     styles:
@@ -1369,12 +1362,8 @@ controlStyles:
     styles:
       - TextAlignment=Center
 themeResourceVariables:
-  - LumiAccent@Dark={ThemeResource SystemAccentColorLight2}
-  - LumiAccent@Light={ThemeResource SystemAccentColorDark1}
   - TrackRect@Dark=#10FFFFFF
   - TrackRect@Light=#30202020
-  - SolidBg@Dark=#10FFFFFF
-  - SolidBg@Light=#90FFFFFF
 ```
 
 </details>
@@ -1397,7 +1386,6 @@ styleConstants:
   - FadeSpeed=0:0:0.200
   - lumiBackground=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource CardStrokeColorDefaultSolid}" TintOpacity="0.0" TintLuminosityOpacity="1.0" TintSaturation="1.0" NoiseDensity="1.0" NoiseOpacity="0.1" />
   - lumiBackground2=<WindhawkBlur BlurAmount="15" TintColor="#00000000" />
-  - lumiAccentColor=<SolidColorBrush Color="{ThemeResource LumiAccent}" />
   - wcr=20
   - mcr=15
   - bcr=10
@@ -1498,14 +1486,11 @@ controlStyles:
       - BorderBrush@Disabled:=$bn
       - BackgroundSizing=InnerBorderEdge
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
-# Next Media Button Margins
-# NOTE: Fixes the button partially disappearing during click animation
+# Next Media Button
+# NOTE: The margin fixes the button partially disappearing during click animation
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Margin=0,0,5,0
-# Next Media Button
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
-    styles:
       - Width=50
       - Height=40
       - CornerRadius=$bcr
@@ -1533,10 +1518,11 @@ controlStyles:
     styles:
       - Background:=$t
       - BorderBrush:=$t
-# Action Center Main Page Footer Border Remove
+# Action Center Main Page Footer Border Remove / Footer Custom Position
   - target: Grid#FooterGrid
     styles:
       - BorderBrush:=$t
+      - RenderTransform:=<TranslateTransform Y="-9" />
 # Action Center Other Pages Header Background Overlay
   - target: ControlCenter.FrameWithContentChanged#L2Frame > ContentPresenter > ControlCenter.FullScreenPage#FullScreenPageControl > ContentControl#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader
     styles:
@@ -1603,7 +1589,7 @@ controlStyles:
 # Action Center Main Page Settings Button Custom Position
   - target: ItemsControl#RightFooter
     styles:
-      - RenderTransform:=<TranslateTransform X="-2" Y="-9" />
+      - RenderTransform:=<TranslateTransform X="-2" />
 # Action Center Main Page Settings Button
   - target: Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -1884,7 +1870,7 @@ controlStyles:
       - Background@Normal:=$bn
       - Background@PointerOver:=$bh
       - Background@Pressed:=$bp
-      - BorderBrush@Disabled:=$bn
+      - Background@Disabled:=$bn
       - BorderThickness=$bbt
       - BorderBrush@Normal:=$bn
       - BorderBrush@PointerOver:=$bbb
@@ -1962,6 +1948,11 @@ controlStyles:
       - BorderBrush:=$bb
       - CornerRadius=$wcr
       - Shadow:=
+# Notification Toast Corner Radius
+# NOTE: Rounds the hero image at the top of the toast to match the background
+  - target: Grid#RevealGrid, Grid#RevealGrid2
+    styles:
+      - CornerRadius=$wcr
 # Notification Toast Icon
   - target: Grid#ToastTitleBar > Border#AppLogoBorder
     styles:
@@ -2390,12 +2381,8 @@ controlStyles:
     styles:
       - Margin=0,0,0,-20
 themeResourceVariables:
-  - LumiAccent@Dark={ThemeResource SystemAccentColorLight2}
-  - LumiAccent@Light={ThemeResource SystemAccentColorDark1}
   - TrackRect@Dark=#10FFFFFF
   - TrackRect@Light=#30202020
-  - SolidBg@Dark=#10FFFFFF
-  - SolidBg@Light=#90FFFFFF
 ```
 </details>
 
@@ -2419,7 +2406,6 @@ styleConstants:
   - FadeSpeed=0:0:0.200
   - lumiBackground=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource CardStrokeColorDefaultSolid}" TintOpacity="0.0" TintLuminosityOpacity="1.0" TintSaturation="1.0" NoiseDensity="1.0" NoiseOpacity="0.1" />
   - lumiBackground2=<WindhawkBlur BlurAmount="15" TintColor="#00000000" />
-  - lumiAccentColor=<SolidColorBrush Color="{ThemeResource LumiAccent}" />
   - wcr=20
   - mcr=15
   - bcr=10
@@ -2520,14 +2506,11 @@ controlStyles:
       - BorderBrush@Disabled:=$bn
       - BackgroundSizing=InnerBorderEdge
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
-# Next Media Button Margins
-# NOTE: Fixes the button partially disappearing during click animation
+# Next Media Button
+# NOTE: The margin fixes the button partially disappearing during click animation
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Margin=0,0,5,0
-# Next Media Button
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
-    styles:
       - Width=50
       - Height=40
       - CornerRadius=$bcr
@@ -2555,10 +2538,11 @@ controlStyles:
     styles:
       - Background:=$t
       - BorderBrush:=$t
-# Action Center Main Page Footer Border Remove
+# Action Center Main Page Footer Border Remove / Footer Custom Position
   - target: Grid#FooterGrid
     styles:
       - BorderBrush:=$t
+      - RenderTransform:=<TranslateTransform Y="-9" />
 # Action Center Other Pages Header Background Overlay
   - target: ControlCenter.FrameWithContentChanged#L2Frame > ContentPresenter > ControlCenter.FullScreenPage#FullScreenPageControl > ContentControl#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader
     styles:
@@ -2625,7 +2609,7 @@ controlStyles:
 # Action Center Main Page Settings Button Custom Position
   - target: ItemsControl#RightFooter
     styles:
-      - RenderTransform:=<TranslateTransform X="-2" Y="-9" />
+      - RenderTransform:=<TranslateTransform X="-2" />
 # Action Center Main Page Settings Button
   - target: Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -2906,7 +2890,7 @@ controlStyles:
       - Background@Normal:=$bn
       - Background@PointerOver:=$bh
       - Background@Pressed:=$bp
-      - BorderBrush@Disabled:=$bn
+      - Background@Disabled:=$bn
       - BorderThickness=$bbt
       - BorderBrush@Normal:=$bn
       - BorderBrush@PointerOver:=$bbb
@@ -2984,6 +2968,11 @@ controlStyles:
       - BorderBrush:=$bb
       - CornerRadius=$wcr
       - Shadow:=
+# Notification Toast Corner Radius
+# NOTE: Rounds the hero image at the top of the toast to match the background
+  - target: Grid#RevealGrid, Grid#RevealGrid2
+    styles:
+      - CornerRadius=$wcr
 # Notification Toast Icon
   - target: Grid#ToastTitleBar > Border#AppLogoBorder
     styles:
@@ -3377,12 +3366,8 @@ controlStyles:
     styles:
       - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="$MenuAnimation" FromHorizontalOffset="-50" FromVerticalOffset="50" /></TransitionCollection>
 themeResourceVariables:
-  - LumiAccent@Dark={ThemeResource SystemAccentColorLight2}
-  - LumiAccent@Light={ThemeResource SystemAccentColorDark1}
   - TrackRect@Dark=#10FFFFFF
   - TrackRect@Light=#30202020
-  - SolidBg@Dark=#10FFFFFF
-  - SolidBg@Light=#90FFFFFF
 ```
 </details>
 
@@ -3404,7 +3389,6 @@ styleConstants:
   - FadeSpeed=0:0:0.200
   - lumiBackground=<WindhawkBlur BlurAmount="30" TintColor="{ThemeResource CardStrokeColorDefaultSolid}" TintOpacity="0.0" TintLuminosityOpacity="1.0" TintSaturation="1.0" NoiseDensity="1.0" NoiseOpacity="0.1" />
   - lumiBackground2=<WindhawkBlur BlurAmount="15" TintColor="#00000000" />
-  - lumiAccentColor=<SolidColorBrush Color="{ThemeResource LumiAccent}" />
   - wcr=20
   - mcr=15
   - bcr=10
@@ -3505,14 +3489,11 @@ controlStyles:
       - BorderBrush@Disabled:=$bn
       - BackgroundSizing=InnerBorderEdge
       - BackgroundTransition:=<BrushTransition Duration="$FadeSpeed" />
-# Next Media Button Margins
-# NOTE: Fixes the button partially disappearing during click animation
+# Next Media Button
+# NOTE: The margin fixes the button partially disappearing during click animation
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Margin=0,0,5,0
-# Next Media Button
-  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > ContentPresenter#ContentPresenter@CommonStates
-    styles:
       - Width=50
       - Height=40
       - CornerRadius=$bcr
@@ -3540,10 +3521,11 @@ controlStyles:
     styles:
       - Background:=$t
       - BorderBrush:=$t
-# Action Center Main Page Footer Border Remove
+# Action Center Main Page Footer Border Remove / Footer Custom Position
   - target: Grid#FooterGrid
     styles:
       - BorderBrush:=$t
+      - RenderTransform:=<TranslateTransform Y="-9" />
 # Action Center Other Pages Header Background Overlay
   - target: ControlCenter.FrameWithContentChanged#L2Frame > ContentPresenter > ControlCenter.FullScreenPage#FullScreenPageControl > ContentControl#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader
     styles:
@@ -3610,7 +3592,7 @@ controlStyles:
 # Action Center Main Page Settings Button Custom Position
   - target: ItemsControl#RightFooter
     styles:
-      - RenderTransform:=<TranslateTransform X="-2" Y="-9" />
+      - RenderTransform:=<TranslateTransform X="-2" />
 # Action Center Main Page Settings Button
   - target: Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -3891,7 +3873,7 @@ controlStyles:
       - Background@Normal:=$bn
       - Background@PointerOver:=$bh
       - Background@Pressed:=$bp
-      - BorderBrush@Disabled:=$bn
+      - Background@Disabled:=$bn
       - BorderThickness=$bbt
       - BorderBrush@Normal:=$bn
       - BorderBrush@PointerOver:=$bbb
@@ -3969,6 +3951,11 @@ controlStyles:
       - BorderBrush:=$bb
       - CornerRadius=$wcr
       - Shadow:=
+# Notification Toast Corner Radius
+# NOTE: Rounds the hero image at the top of the toast to match the background
+  - target: Grid#RevealGrid, Grid#RevealGrid2
+    styles:
+      - CornerRadius=$wcr
 # Notification Toast Icon
   - target: Grid#ToastTitleBar > Border#AppLogoBorder
     styles:
@@ -4373,11 +4360,7 @@ controlStyles:
     styles:
       - RenderTransform := <TranslateTransform X="72" Y="0" />
 themeResourceVariables:
-  - LumiAccent@Dark={ThemeResource SystemAccentColorLight2}
-  - LumiAccent@Light={ThemeResource SystemAccentColorDark1}
   - TrackRect@Dark=#10FFFFFF
   - TrackRect@Light=#30202020
-  - SolidBg@Dark=#10FFFFFF
-  - SolidBg@Light=#90FFFFFF
 ```
 </details>

@@ -118,6 +118,7 @@ Notification Center Styler mod. The following themes are available:
 | [Command Center](Themes/Command%20Center/README.md) | [![Command Center](Themes/Command%20Center/screenshot-small.png)](Themes/Command%20Center/screenshot.png)
 | [Droid](Themes/Droid/README.md) | [![Droid](Themes/Droid/screenshot-small.png)](Themes/Droid/screenshot.png)
 | [Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/README.md) | [![Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/screenshot-small.png)](Themes/Windows%208.1%20Notifications/screenshot.png)
+| [Luminosity](Themes/Luminosity/README.md) | [![Luminosity](Themes/Luminosity/screenshot-small.png)](Themes/Luminosity/screenshot.png)
 
 ## Style examples
 
