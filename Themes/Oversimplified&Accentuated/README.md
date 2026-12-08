@@ -81,6 +81,7 @@ styleConstants:
   - DarkAccent = <AcrylicBrush TintColor="{ThemeResource SystemAccentColorDark1}" TintOpacity="0.6" TintLuminosityOpacity="0.3" FallbackColor="{ThemeResource SystemAccentColorDark1}" />
   - SolidAccent = <SolidColorBrush Color="{ThemeResource SystemAccentColor}" Opacity="1"/>
   - Reveal = <RevealBorderBrush Color="Transparent" TargetTheme="1" Opacity="1" />
+  - ThumbnailFitSize = min(300, max(64, QuickSettingsHeight - 586))
 controlStyles:
   - target: MenuFlyoutPresenter
     styles:
@@ -451,9 +452,13 @@ controlStyles:
   - target: Grid#ThumbnailImage
     styles:
       - CornerRadius=15
-      - Height=300
-      - Width=300
+      - Height={{$ThumbnailFitSize}}
+      - Width={{$ThumbnailFitSize}}
       - //Target= Control Center > Media Panel > Media Thumbnail
+  - target: ':root > ScrollViewer'
+    styles:
+      - ActualHeight=>QuickSettingsHeight
+      - //Target= Control Center Window (its height limits the media thumbnail size)
   - target: Border#JumpListRestyledAcrylic
     styles:
       - Background:=$DarkAccent

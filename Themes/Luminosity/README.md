@@ -351,6 +351,7 @@ The theme styles can be imported manually. To do that, follow these steps:
 ![Media Tall](tall.png)
 
 - Mostly based on [**AromaKitsune's Windows XAML Styles**](https://github.com/AromaKitsune/Windows-XAML-Styles) and [**TranslucentShell**](https://github.com/ramensoftware/windows-11-notification-center-styling-guide/tree/main/Themes/TranslucentShell) with a few tweaks. It's a pretty common layout, and looks nice, so why not? :D
+- The media image shrinks when the screen is too small to fit it.
 
 <details>
 <summary>Content to import (click to expand)</summary>
@@ -374,6 +375,9 @@ styleConstants:
   - bn=Transparent
   - bh=<SolidColorBrush Color="{ThemeResource ControlFillColorSecondary}" />
   - bp=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />
+# Media Image Size
+# NOTE: Shrinks when the screen is too small, used by the tall media styling at the end!
+  - thumbnailFitSize=min(310, max(64, quickSettingsHeight - 549))
 controlStyles:
 # =====================================
 # HOW TO NAVIGATE THIS FILE           |
@@ -1327,7 +1331,7 @@ controlStyles:
 # Media Region / Media Window Height
   - target: ControlCenter.MediaTransportControls#MediaTransportControls > Grid#MediaTransportControlsRegion
     styles:
-      - Height=490
+      - Height={{$thumbnailFitSize + 180}}
 # Media Source Icon / App Icon Custom Position
   - target: Grid#MediaTransportControlsRoot > Grid > Image#IconImage
     styles:
@@ -1343,12 +1347,16 @@ controlStyles:
 # Media Image
   - target: Grid#ThumbnailImage
     styles:
-      - Width=310
-      - Height=310
+      - Width={{$thumbnailFitSize}}
+      - Height={{$thumbnailFitSize}}
       - HorizontalAlignment=Center
       - VerticalAlignment=Top
       - Grid.Column=1
       - Margin=0,5,0,47
+# Quick Settings Height
+  - target: ':root > ScrollViewer'
+    styles:
+      - ActualHeight=>quickSettingsHeight
 # Media Text Grid Custom Position
   - target: StackPanel#PrimaryAndSecondaryTextContainer
     styles:

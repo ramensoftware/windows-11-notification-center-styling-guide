@@ -6,8 +6,8 @@
 
 ## Thumbnail image size
 
-The default media control thumbnail size is 300x300, which might be too large
-for small screens. You can change it by setting the value
+The default media control thumbnail size is 300x300, and it shrinks when the
+screen is too small to fit it. You can change it by setting the value
 `thumbnailImageSize=200`, where `200` is the desired size, in the "Style
 constants" section of the mod's settings.
 
@@ -304,6 +304,7 @@ styleConstants:
   - Accent=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity = "1" />
   - Overlay=<WindhawkBlur BlurAmount="18" TintColor="#1AFFFFFF"/>
   - thumbnailImageSize=300
+  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 522))
 controlStyles:
   - target: Grid#NotificationCenterGrid
     styles:
@@ -394,12 +395,15 @@ controlStyles:
       - Height=Auto
   - target: Grid#ThumbnailImage
     styles:
-      - Width=$thumbnailImageSize
-      - Height=$thumbnailImageSize
+      - Width={{$thumbnailFitSize}}
+      - Height={{$thumbnailFitSize}}
       - HorizontalAlignment=Center
       - VerticalAlignment=Top
       - Grid.Column=1
       - Margin=0,2,0,45
+  - target: ':root > ScrollViewer'
+    styles:
+      - ActualHeight=>quickSettingsHeight
   - target: Grid#ThumbnailImage > Border
     styles:
       - CornerRadius=$Radius
