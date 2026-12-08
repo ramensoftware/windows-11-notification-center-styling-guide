@@ -4,7 +4,7 @@ A sculpted obsidian liquid-glass theme for Windows 11 Control Center (Quick Sett
 
 **Author**: [nyaa666](https://github.com/nyaa666)
 
-![LiquidMinimal preview](preview.png)
+![LiquidMinimal preview](screenshot.png)
 
 ![LiquidMinimal Suite Showcase](showcase.png)
 
