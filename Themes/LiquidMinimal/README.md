@@ -25,9 +25,9 @@ To import the theme manually, follow these steps:
 
 ```yaml
 styleConstants:
-  - 'LGMain=<WindhawkBlur BlurAmount="22" TintColor="#200B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.30" FallbackColor="#FF0D0E12"/>'
+  - 'LGMain=<WindhawkBlur BlurAmount="22" TintColor="#800B0C10" TintSaturation="1.60" TintLuminosityOpacity="0.65" FallbackColor="#FF0D0E12"/>'
   - 'LGSection=<WindhawkBlur BlurAmount="18" TintColor="#1C0E1015" TintSaturation="1.45" TintLuminosityOpacity="0.26" FallbackColor="#FF111318"/>'
-  - 'LGToast=<WindhawkBlur BlurAmount="24" TintColor="#340B0C10" TintSaturation="1.55" TintLuminosityOpacity="0.40" FallbackColor="#FF111217"/>'
+  - 'LGToast=<WindhawkBlur BlurAmount="24" TintColor="#8C0B0C10" TintSaturation="1.55" TintLuminosityOpacity="0.70" FallbackColor="#FF111217"/>'
   - 'LGRim=<LinearGradientBrush Opacity="0.52" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFFFF" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.25"/><GradientStop Color="#22FFFFFF" Offset="0.55"/><GradientStop Color="#240A0B0E" Offset="0.80"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
   - 'LGRimSoft=<LinearGradientBrush Opacity="0.38" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFFFFFF" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.28"/><GradientStop Color="#1CFFFFFF" Offset="0.60"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
   - 'LGRimHover=<LinearGradientBrush Opacity="0.86" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="{ThemeResource SystemAccentColorLight2}" Offset="0.0"/><GradientStop Color="{ThemeResource SystemAccentColor}" Offset="0.45"/><GradientStop Color="#880B0C10" Offset="0.78"/><GradientStop Color="{ThemeResource SystemAccentColorLight1}" Offset="1.0"/></LinearGradientBrush>'
