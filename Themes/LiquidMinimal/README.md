@@ -180,6 +180,8 @@ controlStyles:
   - target: 'CalendarView#CalendarControl'
     styles:
       - 'TodayBackground:=$LGTodayBg'
+      - 'TodayHoverBackground:=$LGQuickOnHover'
+      - 'TodayPressedBackground:=$LGQuickOnPressed'
       - 'TodaySelectedInnerBorderBrush:=$LGTodayRim'
       - 'SelectedBorderBrush:=$LGTodayRim'
       - 'SelectedHoverBorderBrush:=$LGTodayRim'
@@ -190,6 +192,7 @@ controlStyles:
       - 'TodayBlackoutForeground:=$LGText'
       - 'SelectedForeground:=$LGText'
       - 'CalendarItemForeground:=$LGText'
+      - CalendarItemCornerRadius=12
   - target: 'CalendarViewDayItem, CalendarViewDayItem > Border'
     styles:
       - CornerRadius=12
@@ -200,6 +203,9 @@ controlStyles:
       - 'BorderBrush:=$LGRim'
       - CornerRadius=20
       - BackgroundSizing=InnerBorderEdge
+  - target: 'Grid#RevealGrid, Grid#RevealGrid2'
+    styles:
+      - CornerRadius=20
   - target: 'Grid#MediaTransportControlsRegion'
     styles:
       - 'Background:=$LGMain'
