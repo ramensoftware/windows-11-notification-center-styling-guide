@@ -304,7 +304,7 @@ styleConstants:
   - Accent=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity = "1" />
   - Overlay=<WindhawkBlur BlurAmount="18" TintColor="#1AFFFFFF"/>
   - thumbnailImageSize=300
-  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 522))
+  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 450 - max(72, quickSettingsSlidersHeight)))
 controlStyles:
   - target: Grid#NotificationCenterGrid
     styles:
@@ -404,6 +404,9 @@ controlStyles:
   - target: ':root > ScrollViewer'
     styles:
       - ActualHeight=>quickSettingsHeight
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>quickSettingsSlidersHeight
   - target: Grid#ThumbnailImage > Border
     styles:
       - CornerRadius=$Radius

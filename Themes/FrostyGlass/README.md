@@ -76,7 +76,7 @@ styleConstants:
   - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
   - ElementCornerRadius=10
   - thumbnailImageSize=300
-  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 539))
+  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 467 - max(72, quickSettingsSlidersHeight)))
 controlStyles:
   - target: Grid#NotificationCenterGrid
     styles:
@@ -125,6 +125,9 @@ controlStyles:
   - target: ':root > ScrollViewer'
     styles:
       - ActualHeight=>quickSettingsHeight
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>quickSettingsSlidersHeight
   - target: ControlCenter.MediaTransportControls#MediaTransportControls > Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion
     styles:
       - Height=Auto

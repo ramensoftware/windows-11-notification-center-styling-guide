@@ -35,7 +35,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 styleConstants:
   - CommonBgBrush=<WindhawkBlur BlurAmount="25" TintColor="#25323232"/>
   - thumbnailImageSize=300
-  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 523))
+  - thumbnailFitSize=min($thumbnailImageSize, max(64, quickSettingsHeight - 451 - max(72, quickSettingsSlidersHeight)))
 controlStyles:
   - target: Grid#NotificationCenterGrid
     styles:
@@ -131,6 +131,9 @@ controlStyles:
   - target: ':root > ScrollViewer'
     styles:
       - ActualHeight=>quickSettingsHeight
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>quickSettingsSlidersHeight
   - target: Windows.UI.Xaml.Controls.Grid#ThumbnailImage > Windows.UI.Xaml.Controls.Border
     styles:
       - CornerRadius=10

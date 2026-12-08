@@ -50,7 +50,7 @@ styleConstants:
   - r2 = 14
   - r3 = 12
   - thumbnailImageSize = 300
-  - thumbnailFitSize = min($thumbnailImageSize, max(64, quickSettingsHeight - 543))
+  - thumbnailFitSize = min($thumbnailImageSize, max(64, quickSettingsHeight - 467 - max(76, quickSettingsSlidersHeight)))
 controlStyles:
   - target: Grid#NotificationCenterGrid
     styles:
@@ -228,6 +228,9 @@ controlStyles:
   - target: ':root > ScrollViewer'
     styles:
       - ActualHeight=>quickSettingsHeight
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>quickSettingsSlidersHeight
   - target: Windows.UI.Xaml.Controls.StackPanel#PrimaryAndSecondaryTextContainer
     styles:
       - VerticalAlignment=Bottom

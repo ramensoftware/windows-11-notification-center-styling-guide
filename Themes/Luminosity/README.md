@@ -377,7 +377,7 @@ styleConstants:
   - bp=<SolidColorBrush Color="{ThemeResource ControlFillColorTertiary}" />
 # Media Image Size
 # NOTE: Shrinks when the screen is too small, used by the tall media styling at the end!
-  - thumbnailFitSize=min(310, max(64, quickSettingsHeight - 549))
+  - thumbnailFitSize=min(310, max(64, quickSettingsHeight - 477 - max(72, quickSettingsSlidersHeight)))
 controlStyles:
 # =====================================
 # HOW TO NAVIGATE THIS FILE           |
@@ -1357,6 +1357,10 @@ controlStyles:
   - target: ':root > ScrollViewer'
     styles:
       - ActualHeight=>quickSettingsHeight
+# Quick Settings Sliders Height
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>quickSettingsSlidersHeight
 # Media Text Grid Custom Position
   - target: StackPanel#PrimaryAndSecondaryTextContainer
     styles:

@@ -81,7 +81,7 @@ styleConstants:
   - DarkAccent = <AcrylicBrush TintColor="{ThemeResource SystemAccentColorDark1}" TintOpacity="0.6" TintLuminosityOpacity="0.3" FallbackColor="{ThemeResource SystemAccentColorDark1}" />
   - SolidAccent = <SolidColorBrush Color="{ThemeResource SystemAccentColor}" Opacity="1"/>
   - Reveal = <RevealBorderBrush Color="Transparent" TargetTheme="1" Opacity="1" />
-  - ThumbnailFitSize = min(300, max(64, QuickSettingsHeight - 586))
+  - ThumbnailFitSize = min(300, max(64, QuickSettingsHeight - 514 - max(72, QuickSettingsSlidersHeight)))
 controlStyles:
   - target: MenuFlyoutPresenter
     styles:
@@ -459,6 +459,10 @@ controlStyles:
     styles:
       - ActualHeight=>QuickSettingsHeight
       - //Target= Control Center Window (its height limits the media thumbnail size)
+  - target: Grid#L1Grid > ContentControl#SlidersGroup
+    styles:
+      - ActualHeight=>QuickSettingsSlidersHeight
+      - //Target= Control Center > Sliders (their height limits the media thumbnail size)
   - target: Border#JumpListRestyledAcrylic
     styles:
       - Background:=$DarkAccent
