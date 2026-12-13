@@ -35,23 +35,15 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 styleConstants:
-  - Glass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource SystemChromeMediumColor}" TintOpacity="0.1" />
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.25" /><GradientStop Color="#50808080" Offset="1" /></LinearGradientBrush>
-  - BorderBrush2=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource SystemChromeHighColor}" Offset="0.0" /><GradientStop Color="{ThemeResource SystemChromeLowColor}" Offset="0.15" /><GradientStop Color="{ThemeResource SystemChromeHighColor}" Offset="0.95" /></LinearGradientBrush>
   - overlay=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
-  - overlay2=<WindhawkBlur BlurAmount="8" TintColor="#80353535"/>
-  - CornerRadius=25
   - CR2=14
   - CR3=12
   - BorderThickness=0.3,1,0.3,1
   - ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.5" />
   - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
-  - ElementCornerRadius=20
   - ElementBorderThickness=0.3,0.5,0.3,1
   - ElementSysColor=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
-  - ElementSysColor2=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" Opacity="1" />
-  - ElementSysColor3=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight3}" Opacity="1" />
-  - ElementSysColor4=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark1}" Opacity="1" />
   - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.25" />
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="11" TintColor="#50404040" TintSaturation="1.5"/>
   - ExpandedControlBG=<WindhawkBlur BlurAmount="1" TintColor="#4C1E1E1E"/>
@@ -76,10 +68,6 @@ controlStyles:
     styles:
       - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
       - // Smoothly shifts remaining notifications when one is dismissed
-  - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot, JumpViewUI.JumpListListViewItem > Grid#LayoutRoot
-    styles:
-      - Transitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-30" FromVerticalOffset="20" /></TransitionCollection>
-      - // Win+X-style slide-in for all Jump List items (recent/tasks + app/pin/close)
   - target: Windows.UI.Xaml.Controls.ContentPresenter
     styles:
       - BorderThickness=0
@@ -119,7 +107,7 @@ controlStyles:
       - Margin=10,10,10,5
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60C0C0C0" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.8" /><GradientStop Color="#60C0C0C0" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
-      - // Top "Notification" headin at very top of notification panel
+      - // Top "Notification" heading at very top of notification panel
   - target: Button#ClearAll
     styles:
       - AccessKey=x
@@ -158,7 +146,7 @@ controlStyles:
       - CornerRadius=13
       - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
-      - // Conntrols Bg, border, etc of "DND" button at Top of Notification Panel
+      - // Controls Bg, border, etc of "DND" button at Top of Notification Panel
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > TextBlock#NoNotificationsTextBlock
     styles:
       - RenderTransform:=<ScaleTransform ScaleX="1.25" ScaleY="1.25" />
@@ -289,9 +277,6 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Border#FocusVisual
     styles:
       - CornerRadius=15
-  - target: Grid#StandardHeroContainer > Image
-    styles:
-      - // Left for future edits
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > ActionCenter.NotificationListView#MainListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ActionCenter.NotificationListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter > ActionCenter.FlexibleItemView > Grid#MainGrid > Grid#ItemGrid > ActionCenter.NotificationContentView#NotificationContentView > Grid#ContentGrid > Grid#TitleGrid > ActionCenter.ExpandButtonView#ExpandButtonView > Button#ExpandButton > Grid > Border#Border > ContentPresenter#ContentPresenter > StackPanel
     styles:
       - Margin=10,1,0,0
@@ -427,9 +412,6 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D9D9D9" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.02" /><GradientStop Color="#1A292929" Offset="0.2" /><GradientStop Color="#10393939" Offset="0.75" /><GradientStop Color="#453A3A3A" Offset="0.85" /><GradientStop Color="#65A0A0A0" Offset="1" /></LinearGradientBrush>
       - Height=Auto
-  - target: Grid#ControlCenterRegion
-    styles:
-      - Grid.Row=1
   - target: Windows.UI.Xaml.Controls.Grid#L1Grid > Border
     styles:
       - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#25D3D3D3" Offset="0" /><GradientStop Color="#12A0A0A0" Offset="0.015" /><GradientStop Color="#12707070" Offset="0.025" /><GradientStop Color="#00000000" Offset="0.06" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
@@ -445,7 +427,7 @@ controlStyles:
       - CornerRadius=24
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1"><GradientStop Color="#40D3D3D3" Offset="0.0" /><GradientStop Color="#2C696969" Offset="0.3" /><GradientStop Color="#40303030" Offset="0.45" /><GradientStop Color="#40303030" Offset="0.55" /><GradientStop Color="#2C696969" Offset="0.7" /><GradientStop Color="#40C1C1C1" Offset="1" /></LinearGradientBrush>
-      - // Controls border & corner radius of button in action center like "Wifi", Blueetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
+      - // Controls border & corner radius of button in action center like "Wifi", Bluetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
   - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Background@Normal:=$TurnedOffBg
@@ -490,7 +472,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Grid#SliderContainer
     styles:
       - Margin=0,-4,0,0
-      - // the container that control both the volume & brightnes slider
+      - // the container that control both the volume & brightness slider
   - target: ScrollViewer > ScrollContentPresenter > Border > ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > Grid#ControlCenterRegion > ControlCenter.ControlCenterView#ControlCenterView > Grid#RootGrid > Grid#L1Grid > ContentControl#SlidersGroup > ContentPresenter > GridView#RootGridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > GridViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > ContentControl > ContentPresenter > ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Button > ContentPresenter#ContentPresenter > Microsoft.UI.Xaml.Controls.AnimatedIcon#BrightnessPlayer
     styles:
       - RenderTransform:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
@@ -526,7 +508,6 @@ controlStyles:
       - Margin=0,-2,20,0
       - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60C0C0C0" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.8" /><GradientStop Color="#60C0C0C0" Offset="1" /></LinearGradientBrush>
       - StrokeThickness=1
-      - //
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
     styles:
       - Height=19
@@ -574,14 +555,6 @@ controlStyles:
       - Background=Transparent
       - BorderThickness=0
       - Margin=10,0,10,0
-  - target: Windows.UI.Xaml.Controls.Grid[AutomationProperties.LocalizedLandmarkType=Footer]
-    styles:
-      - // Old target for bottom tray which contain battery status icon, settings icon for normal quick settings popup (win +A) at bottom & Wifi's expanded section's bottom where you can see "More Wifi Settings" or that Refresh wifi icon
-  - target: Windows.UI.Xaml.Controls.Button#FooterButton[AutomationProperties.Name=Edit quick settings]
-    styles:
-      - Margin=0,0,8,0
-      - CornerRadius=18
-      - // No change visisble anywhere
   - target: Windows.UI.Xaml.Controls.Button[AutomationProperties.AutomationId=Microsoft.QuickAction.Battery]
     styles:
       - Margin=0
@@ -610,7 +583,7 @@ controlStyles:
     styles:
       - Margin:=0,0,3,0
       - CornerRadius=18
-      - // Controls Setting buttonn at bottom tray in action center
+      - // Controls Setting button at bottom tray in action center
   - target: ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=18
@@ -732,7 +705,7 @@ controlStyles:
   - target: NetworkUX.View.SettingsListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
-      - // Control the whitish highligght that appear on wifi options inside wifi's expanded section
+      - // Control the whitish highlight that appear on wifi options inside wifi's expanded section
   - target: DevicesFlowUI.View.NoKeyboardFocusListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
@@ -749,12 +722,12 @@ controlStyles:
       - RadiusY=8
       - RadiusX=8
       - Margin=0,0,0,0
-      - // the knob that appears inside the same toggle when that quick setting is tunred off
+      - // the knob that appears inside the same toggle when that quick setting is turned off
   - target: Windows.UI.Xaml.Controls.Border#SwitchKnobOn
     styles:
       - CornerRadius=9
       - RenderTransform:=<TranslateTransform X="5" Y="0" />
-      - // the knob that appears inside the same toggle when that quick setting is tunred on
+      - // the knob that appears inside the same toggle when that quick setting is turned on
   - target: Windows.UI.Xaml.Shapes.Rectangle#SwitchKnobBounds
     styles:
       - RadiusX=10
@@ -767,18 +740,15 @@ controlStyles:
   - target: ControlCenter.MediaTransportControls
     styles:
       - VerticalAlignment=0
-      - Grid.Row=0
       - Canvas.ZIndex=1
   - target: Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion
     styles:
-      - Height={{ max(155, min(300, MediaHyt * 0.8)) }}
-      - ActualHeight=>MediaHyt
+      - Height=155
       - CornerRadius=50
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.25" />
       - Margin=0,0,0,11
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#40303030" Offset="0.1" /><GradientStop Color="#40303030" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
-      - Grid.Row=0
       - VerticalAlignment=Top
       - // Main layer behind media control popup
   - target: Grid#MediaTransportControlsRoot
@@ -863,19 +833,13 @@ controlStyles:
   - target: ActionCenter.FlexibleToastView#FlexibleNormalToastView
     styles:
       - Background:=Transparent
-  - target: Windows.UI.Xaml.Controls.Border#ToastBackgroundBorder
+  - target: Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2
     styles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - CornerRadius=40
       - Margin=-1,0,-1,0
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#100F0F0F" TintSaturation="1.3" />
-  - target: Border#ToastBackgroundBorder2
-    styles:
-      - Background:=$Glass
-      - BorderThickness=1
-      - CornerRadius=30
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
   - target: Windows.UI.Xaml.Controls.Border#ToastBorder
     styles:
       - BorderThickness=10
@@ -889,6 +853,7 @@ controlStyles:
   - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot, JumpViewUI.JumpListListViewItem > Grid#LayoutRoot, JumpViewUI.JumpListCategoryHeaderControl > Grid
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-30" FromVerticalOffset="20" /></TransitionCollection>
+      - // Win+X-style slide-in for all Jump List items (recent/tasks + app/pin/close)
   - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot > Border#BackgroundBorder
     styles:
       - CornerRadius=12
@@ -917,9 +882,6 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="0" TintColor="#80303030" TintSaturation="1.5" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
       - BorderThickness:=1
-  - target: ActionCenter.NotificationListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter > ActionCenter.FlexibleItemView > Grid#MainGrid > Grid#ItemGrid > ActionCenter.NotificationContentView#NotificationContentView > Grid#ContentGrid > Grid#TitleGrid > ActionCenter.ExpandButtonView#ExpandButtonView
-    styles:
-      - // Leftover
   - target: Windows.UI.Xaml.Controls.ToolTip > Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
       - Background:=$GlassDark
