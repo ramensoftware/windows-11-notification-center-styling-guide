@@ -45,7 +45,7 @@ styleConstants:
   - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
   - ElementBorderThickness=0.3,0.5,0.3,1
   - ElementSysColor=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
-  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.25" />
+  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.1" />
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="11" TintColor="#50404040" TintSaturation="1.5"/>
   - ExpandedControlBG=<WindhawkBlur BlurAmount="1" TintColor="#4C1E1E1E"/>
   - TurnedOnBg=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
@@ -412,7 +412,7 @@ controlStyles:
       - // Focus button in focus time tray (which is already inside bottom tray of win+N popup)
   - target: Windows.UI.Xaml.Controls.Grid#ControlCenterRegion
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.3" />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
       - CornerRadius=45
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D9D9D9" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.02" /><GradientStop Color="#1A292929" Offset="0.2" /><GradientStop Color="#10393939" Offset="0.75" /><GradientStop Color="#453A3A3A" Offset="0.85" /><GradientStop Color="#65A0A0A0" Offset="1" /></LinearGradientBrush>
@@ -756,7 +756,7 @@ controlStyles:
     styles:
       - Height=155
       - CornerRadius=50
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.25" />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
       - Margin=0,0,0,11
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#40303030" Offset="0.1" /><GradientStop Color="#40303030" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
@@ -850,7 +850,7 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
       - CornerRadius=40
       - Margin=-1,0,-1,0
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#100F0F0F" TintSaturation="1.3" />
+      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
   - target: Grid#RevealGrid, Grid#RevealGrid2
     styles:
       - CornerRadius=40
