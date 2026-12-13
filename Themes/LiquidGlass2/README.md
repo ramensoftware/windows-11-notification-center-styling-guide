@@ -57,7 +57,7 @@ controlStyles:
   - target: Border#BackgroundBorder
     styles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-  - target: MenuFlyoutPresenter[1] > Border
+  - target: MenuFlyoutPresenter[2] > Border
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="30" FromVerticalOffset="-40" /></TransitionCollection>
       - // Main right-click / "..." flyout animation (skips subflyouts)
@@ -75,7 +75,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Control > Windows.UI.Xaml.Controls.Border
     styles:
       - CornerRadius=20
-  - target: Windows.UI.Xaml.Controls.ContentPresenter > Windows.UI.Xaml.Controls.Border
+  - target: Windows.UI.Xaml.Controls.ContentPresenter > Windows.UI.Xaml.Controls.Border, Border#WADFeatureFooter
     styles:
       - BorderThickness=0
       - Background=Transparent
@@ -159,9 +159,9 @@ controlStyles:
   - target: ActionCenter.FlexibleItemView
     styles:
       - CornerRadius=16
-  - target: Windows.UI.Xaml.Controls.ListViewHeaderItem
+  - target: ActionCenter.NotificationListViewHeaderItem
     styles:
-      - Margin=50,6,50,2
+      - Margin=25,6,25,2
       - CornerRadius=8
       - Height=35
       - // Control the height & width of the app name/heading of notifications inside notification panel
@@ -275,6 +275,10 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
       - RenderTransform:=<ScaleTransform ScaleX="0.85" ScaleY="0.9" />
       - RenderTransformOrigin=0.5,0.5
+  - target: ActionCenter.GroupTitleView#GroupTitle > Grid#GroupTitleGrid > TextBlock#Title
+    styles:
+      - MaxWidth=140
+      - // App name in the app group header pill, short enough to leave room for its buttons
   - target: Windows.UI.Xaml.Controls.Border#FocusVisual
     styles:
       - CornerRadius=15
@@ -511,7 +515,7 @@ controlStyles:
       - StrokeThickness=1
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
     styles:
-      - Height=19
+      - Height=18
       - RadiusY=10
       - RadiusX=10
       - Margin=0,-12,-20,-10
@@ -521,7 +525,7 @@ controlStyles:
       - Visibility=Visible
       - Height=26
       - Width=40
-      - Margin=0,0,0,3
+      - Margin=0,0,0,2
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border
     styles:
       - CornerRadius=12
@@ -675,7 +679,13 @@ controlStyles:
       - CornerRadius=20
       - Padding=0
       - // "More Bluetooth/Accessibility/Project/Power settings" button in their expanded sections
-  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid
+  - target: Border#WADFeatureFooter > Grid > Button
+    styles:
+      - Margin=15,0,0,0
+      - CornerRadius=20
+      - Padding=0
+      - // "More cast settings" button in Cast's expanded section
+  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid
     styles:
       - CornerRadius=21
       - Padding=11,3,11,4
@@ -683,7 +693,7 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
       - // Bg, Border, etc for "More Bluetooth/Accessibility/Project/Power settings" button in their expanded sections
-  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
+  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
     styles:
       - FontSize=13
       - // "More Bluetooth/Accessibility/Project/Power settings" text in their expanded sections
@@ -841,6 +851,10 @@ controlStyles:
       - CornerRadius=40
       - Margin=-1,0,-1,0
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#8C0F0F0F" TintSaturation="1.3" TintLuminosityOpacity="0.70" />
+  - target: Grid#RevealGrid, Grid#RevealGrid2
+    styles:
+      - CornerRadius=40
+      - // Clips a hero image at the top of a toast to the toast's corners
   - target: Windows.UI.Xaml.Controls.Border#ToastBorder
     styles:
       - BorderThickness=10
