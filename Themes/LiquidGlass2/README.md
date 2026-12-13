@@ -57,10 +57,10 @@ controlStyles:
   - target: Border#BackgroundBorder
     styles:
       - BackgroundTransition:=<BrushTransition Duration="0:0:0.083" />
-  - target: MenuFlyoutPresenter[2] > Border
+  - target: MenuFlyoutPresenter > Border
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="30" FromVerticalOffset="-40" /></TransitionCollection>
-      - // Main right-click / "..." flyout animation (skips subflyouts)
+      - // Right-click / "..." flyout animation
   - target: ScrollViewer#MenuFlyoutPresenterScrollViewer > Border > Grid > ScrollContentPresenter > ItemsPresenter > StackPanel
     styles:
       - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-30" FromVerticalOffset="20" /></TransitionCollection>
