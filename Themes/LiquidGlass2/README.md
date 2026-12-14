@@ -851,7 +851,7 @@ controlStyles:
       - CornerRadius=40
       - Margin=-1,0,-1,0
       - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
-  - target: Grid#RevealGrid, Grid#RevealGrid2
+  - target: Grid#ToastContentExpandedGrid
     styles:
       - CornerRadius=40
       - // Clips a hero image at the top of a toast to the toast's corners

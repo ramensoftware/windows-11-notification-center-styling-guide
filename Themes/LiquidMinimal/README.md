@@ -203,7 +203,7 @@ controlStyles:
       - 'BorderBrush:=$LGRim'
       - CornerRadius=20
       - BackgroundSizing=InnerBorderEdge
-  - target: 'Grid#RevealGrid, Grid#RevealGrid2'
+  - target: 'Grid#ToastContentExpandedGrid'
     styles:
       - CornerRadius=20
   - target: 'Grid#MediaTransportControlsRegion'
