@@ -670,6 +670,54 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
       - // Bg & border for Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
+  - target: Button[Content=Disconnect]
+    styles:
+      - CornerRadius=15.5
+      - // "Disconnect" button in Bluetooth & Wi-Fi expanded sections
+  - target: Button[Content=Disconnect] > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=15.5
+      - Background@Normal:=$ActionCenterButton
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#A5C42B1C" TintSaturation="1.5" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
+      - BorderThickness=1
+      - BorderBrush:=$SoftButtonBorder
+      - // Bg & border for "Disconnect" button (red on hover/press)
+  - target: Button[Content=Connect]
+    styles:
+      - CornerRadius=15.5
+      - // "Connect" button on paired Bluetooth devices
+  - target: Button[Content=Connect] > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=15.5
+      - Background@Normal:=$ActionCenterButton
+      - Background@PointerOver:=$TurnedOffBg
+      - Background@Pressed:=$ExpandedControlBG
+      - BorderThickness=1
+      - BorderBrush:=$SoftButtonBorder
+      - // Bg & border for "Connect" button on paired Bluetooth devices
+  - target: StackPanel > StackPanel[1] > Button > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=15.5
+      - Background@Normal:=$ActionCenterButton
+      - Background@PointerOver:=$TurnedOffBg
+      - Background@Pressed:=$ExpandedControlBG
+      - BorderThickness=1
+      - BorderBrush:=$SoftButtonBorder
+      - // Bg & border for "Connect" button
+  - target: Button[Content=Cancel]
+    styles:
+      - CornerRadius=15.5
+      - // "Cancel" button while connecting to Wi-Fi
+  - target: Button[Content=Cancel] > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius=15.5
+      - Background@Normal:=$ActionCenterButton
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#A5C42B1C" TintSaturation="1.5" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
+      - BorderThickness=1
+      - BorderBrush:=$SoftButtonBorder
+      - // Bg & border for "Cancel" button while connecting to Wi-Fi
   - target: NetworkUX.View.ConnectedNetwork > StackPanel > StackPanel > Button#DisconnectButton
     styles:
       - CornerRadius=15.5
