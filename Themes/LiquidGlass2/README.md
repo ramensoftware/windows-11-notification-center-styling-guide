@@ -669,11 +669,13 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
       - // Bg & border for Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
-  - target: Button#ConnectButton, Button#NetworkConnectionOKButton, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonOk]
+  - target: NetworkUX.View.SettingsListViewItem > * > StackPanel > StackPanel > Button[5], NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[1], NetworkUX.View.VPNPreCFE > StackPanel > StackPanel > Button, Button#MbbConnectButton, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonOk]
     styles:
       - CornerRadius=15.5
-      - // "Connect" and "Next" buttons of Wi-Fi networks, "Connect" and "Yes" buttons while pairing Bluetooth devices
-  - target: Button#ConnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#NetworkConnectionOKButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonOk] > ContentPresenter#ContentPresenter@CommonStates
+      - // Wi-Fi "Connect", matched by position since it has no name and its automation ID changes per network, and the first button of Wi-Fi sign-in prompts, such as "Next"
+      - // "Connect" of VPN and cellular networks
+      - // "Connect" and "Yes" while pairing Bluetooth devices
+  - target: NetworkUX.View.SettingsListViewItem > * > StackPanel > StackPanel > Button[5] > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[1] > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.VPNPreCFE > StackPanel > StackPanel > Button > ContentPresenter#ContentPresenter@CommonStates, Button#MbbConnectButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonOk] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
       - Background@Normal:=$ActionCenterButton
@@ -681,12 +683,14 @@ controlStyles:
       - Background@Pressed:=$ExpandedControlBG
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Connect" and "Next" buttons
-  - target: Button#DisconnectButton, Button#NetworkConnectionCancelButton, Button[AutomationProperties.AutomationId=ButtonDisconnect], Button[AutomationProperties.AutomationId=ButtonCancel], Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonRemoveDevice], Border#WADFeatureFooter > Grid > Button[2]
+      - // Bg & border for the buttons above
+  - target: NetworkUX.View.SettingsListViewItem > * > Button#CancelButton, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[2], Button#DisconnectButton, Button#MbbDisconnectButton, Button[AutomationProperties.AutomationId=ButtonDisconnect], Button[AutomationProperties.AutomationId=ButtonCancel], Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonRemoveDevice], Border#WADFeatureFooter > Grid > Button[2]
     styles:
       - CornerRadius=15.5
-      - // "Disconnect" and "Cancel" buttons of Wi-Fi networks, Bluetooth devices and wireless displays, and "Remove device"
-  - target: Button#DisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#NetworkConnectionCancelButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonDisconnect] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonCancel] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonRemoveDevice] > ContentPresenter#ContentPresenter@CommonStates, Border#WADFeatureFooter > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates
+      - // "Cancel" while connecting, the second button of Wi-Fi sign-in prompts, such as "Cancel", and "Disconnect" of Wi-Fi, VPN and cellular networks
+      - // "Disconnect", "Cancel" and "Remove device" of Bluetooth devices and wireless displays
+      - // "Disconnect" in the Cast page footer, which has no name or automation ID
+  - target: NetworkUX.View.SettingsListViewItem > * > Button#CancelButton > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates, Button#DisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#MbbDisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonDisconnect] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonCancel] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonRemoveDevice] > ContentPresenter#ContentPresenter@CommonStates, Border#WADFeatureFooter > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
       - Background@Normal:=$ActionCenterButton
@@ -694,7 +698,7 @@ controlStyles:
       - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Disconnect" and "Cancel" buttons (red on hover/press)
+      - // Bg & border for the buttons above (red on hover/press)
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
       - Margin=15,3,0,0
