@@ -5,7 +5,6 @@
 > [!NOTE]
 > Windows version theme is based on: 26300.10075,
 > might cause some issues on older versions.
-> The theme is designed for dark mode.
 
 ## Notification Center
 
@@ -670,24 +669,11 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
       - // Bg & border for Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
-  - target: Button[Content=Disconnect]
+  - target: Button#ConnectButton, Button#NetworkConnectionOKButton, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonOk]
     styles:
       - CornerRadius=15.5
-      - // "Disconnect" button in Bluetooth & Wi-Fi expanded sections
-  - target: Button[Content=Disconnect] > ContentPresenter#ContentPresenter@CommonStates
-    styles:
-      - CornerRadius=15.5
-      - Background@Normal:=$ActionCenterButton
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#A5C42B1C" TintSaturation="1.5" />
-      - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
-      - BorderThickness=1
-      - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Disconnect" button (red on hover/press)
-  - target: Button[Content=Connect]
-    styles:
-      - CornerRadius=15.5
-      - // "Connect" button on paired Bluetooth devices
-  - target: Button[Content=Connect] > ContentPresenter#ContentPresenter@CommonStates
+      - // "Connect" and "Next" buttons of Wi-Fi networks, "Connect" and "Yes" buttons while pairing Bluetooth devices
+  - target: Button#ConnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#NetworkConnectionOKButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonOk] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
       - Background@Normal:=$ActionCenterButton
@@ -695,21 +681,12 @@ controlStyles:
       - Background@Pressed:=$ExpandedControlBG
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Connect" button on paired Bluetooth devices
-  - target: StackPanel > StackPanel[1] > Button > ContentPresenter#ContentPresenter@CommonStates
+      - // Bg & border for "Connect" and "Next" buttons
+  - target: Button#DisconnectButton, Button#NetworkConnectionCancelButton, Button[AutomationProperties.AutomationId=ButtonDisconnect], Button[AutomationProperties.AutomationId=ButtonCancel], Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonRemoveDevice], Border#WADFeatureFooter > Grid > Button[2]
     styles:
       - CornerRadius=15.5
-      - Background@Normal:=$ActionCenterButton
-      - Background@PointerOver:=$TurnedOffBg
-      - Background@Pressed:=$ExpandedControlBG
-      - BorderThickness=1
-      - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Connect" button
-  - target: Button[Content=Cancel]
-    styles:
-      - CornerRadius=15.5
-      - // "Cancel" button while connecting to Wi-Fi
-  - target: Button[Content=Cancel] > ContentPresenter#ContentPresenter@CommonStates
+      - // "Disconnect" and "Cancel" buttons of Wi-Fi networks, Bluetooth devices and wireless displays, and "Remove device"
+  - target: Button#DisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#NetworkConnectionCancelButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonDisconnect] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonCancel] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonRemoveDevice] > ContentPresenter#ContentPresenter@CommonStates, Border#WADFeatureFooter > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
       - Background@Normal:=$ActionCenterButton
@@ -717,25 +694,14 @@ controlStyles:
       - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Cancel" button while connecting to Wi-Fi
-  - target: NetworkUX.View.ConnectedNetwork > StackPanel > StackPanel > Button#DisconnectButton
-    styles:
-      - CornerRadius=15.5
-      - // "Disconnect" button on connected Wi-Fi network
-  - target: NetworkUX.View.ConnectedNetwork > StackPanel > StackPanel > Button#DisconnectButton > ContentPresenter#ContentPresenter
-    styles:
-      - CornerRadius=15.5
-      - Background:=$ActionCenterButton
-      - BorderThickness=1
-      - BorderBrush:=$SoftButtonBorder
-      - // Bg & border for "Disconnect" button on connected Wi-Fi network
+      - // Bg & border for "Disconnect" and "Cancel" buttons (red on hover/press)
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
       - Margin=15,3,0,0
       - CornerRadius=20
       - Padding=0
       - // "More Bluetooth/Accessibility/Project/Power settings" button in their expanded sections
-  - target: Border#WADFeatureFooter > Grid > Button
+  - target: Border#WADFeatureFooter > Grid > Button[1]
     styles:
       - Margin=15,0,0,0
       - CornerRadius=20
