@@ -36,20 +36,28 @@ The theme styles can also be imported manually. To do that, follow these steps:
 
 ```yaml
 styleConstants:
-  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="0.0" /><GradientStop Color="#50404040" Offset="0.25" /><GradientStop Color="#50808080" Offset="1" /></LinearGradientBrush>
+  - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="1" /></LinearGradientBrush>
   - overlay=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
   - CR2=14
   - CR3=12
   - BorderThickness=0.3,1,0.3,1
   - ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.5" />
-  - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50808080" Offset="1" /><GradientStop Color="#50606060" Offset="0.15" /></LinearGradientBrush>
+  - ElementBorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="1" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.15" /></LinearGradientBrush>
   - ElementBorderThickness=0.3,0.5,0.3,1
-  - ElementSysColor=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
-  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="#200F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.1" />
-  - GlassDarkBottomTray=<WindhawkBlur BlurAmount="11" TintColor="#50404040" TintSaturation="1.5"/>
-  - ExpandedControlBG=<WindhawkBlur BlurAmount="1" TintColor="#4C1E1E1E"/>
-  - TurnedOnBg=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="1" />
-  - TurnedOffBg=<WindhawkBlur BlurAmount="12" TintColor="#40909090" TintSaturation="1.5" />
+  - ElementSysColor=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="1" />
+  - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" TintLuminosityOpacity="0.1" />
+  - ControlCenterGlass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource ControlCenterGlassBg}" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
+  - GlassDarkBottomTray=<WindhawkBlur BlurAmount="11" TintColor="{ThemeResource TrayGlassBg}" TintSaturation="1.5" />
+  - ExpandedControlBG=<WindhawkBlur BlurAmount="1" TintColor="{ThemeResource ExpandedSectionBg}" />
+  - TurnedOnBg=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="1" />
+  - TurnedOffBg=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ToggleOffBg}" TintSaturation="1.5" />
+  - ActionCenterButton=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ActionCenterButtonBg}" TintSaturation="1.5" />
+  - ToastButton=<WindhawkBlur BlurAmount="11" TintColor="{ThemeResource ToastButtonBg}" TintSaturation="1.5" />
+  - NotificationCardButton=<WindhawkBlur BlurAmount="11" TintColor="{ThemeResource NotificationCardButtonBg}" TintSaturation="1.5" />
+  - PillButton=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource PillButtonBg}" TintSaturation="1.5" />
+  - PillButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.35" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.65" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
+  - GlassButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
+  - SoftButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
 controlStyles:
   - target: Grid#LayoutRoot
     styles:
@@ -100,13 +108,13 @@ controlStyles:
       - Background:=$GlassDark
       - BorderThickness=$BorderThickness
       - CornerRadius=45
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60D3D3D3" Offset="0.2" /><GradientStop Color="#1FD3D3D3" Offset="0.35" /><GradientStop Color="#30797979" Offset="0.65" /><GradientStop Color="#653A3A3A" Offset="0.8" /><GradientStop Color="#653A3A3A" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.2" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
   - target: Grid#NotificationCenterTopBanner
     styles:
       - Background:=$GlassDarkBottomTray
       - CornerRadius=25.5
       - Margin=10,10,10,5
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60C0C0C0" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.8" /><GradientStop Color="#60C0C0C0" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
       - // Top "Notification" heading at very top of notification panel
   - target: Button#ClearAll
@@ -116,12 +124,12 @@ controlStyles:
       - // "Clear All" button at top of notification panel
   - target: Button#ClearAll > ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3" TintSaturation="1.5"/>
+      - Background@Normal:=$PillButton
       - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#A5C42B1C" TintSaturation="1.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="#D09A1B12" TintSaturation="1.5" />
-      - Background@Disabled:=<WindhawkBlur BlurAmount="0" TintColor="#25D3D3D3" TintSaturation="1.5"/>
+      - Background@Disabled:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource ClearAllDisabledBg}" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - CornerRadius=13
       - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
@@ -134,16 +142,16 @@ controlStyles:
       - // "DND" button at Top of Notification Panel
   - target: Windows.UI.Xaml.Controls.Primitives.ToggleButton#DoNotDisturbButton > Windows.UI.Xaml.Controls.Grid@CommonStates > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
-      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="#50C3C3C3" TintSaturation="1.5"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3" TintSaturation="1.5"/>
+      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource DndButtonNormalBg}" TintSaturation="1.5" />
+      - Background@PointerOver:=$PillButton
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.18" />
       - Background@Disabled:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.12" />
-      - Background@Checked:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.9" />
-      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" Opacity="1" />
-      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource SystemAccentColorDark1}" Opacity="0.9" />
-      - Background@CheckedDisabled:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight1}" Opacity="0.5" />
+      - Background@Checked:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.9" />
+      - Background@CheckedPointerOver:=<SolidColorBrush Color="{ThemeResource AccentColorHover}" Opacity="1" />
+      - Background@CheckedPressed:=<SolidColorBrush Color="{ThemeResource AccentColorPressed}" Opacity="0.9" />
+      - Background@CheckedDisabled:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - CornerRadius=13
       - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
@@ -167,16 +175,16 @@ controlStyles:
       - // Control the height & width of the app name/heading of notifications inside notification panel
   - target: Windows.UI.Xaml.Controls.Grid#RootGrid > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
-      - Background:=<WindhawkBlur BlurAmount="13" TintColor="#4ABFBFBF"/>
+      - Background:=<WindhawkBlur BlurAmount="13" TintColor="{ThemeResource NotificationGroupHeaderBg}" />
       - BorderThickness=1.2,1,1.2,1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D9D9D9" Offset="0.0" /><GradientStop Color="#506F6F6F" Offset="0.4" /><GradientStop Color="#50656565" Offset="0.65" /><GradientStop Color="#65303030" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.4" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.65" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
       - CornerRadius=18
       - // Controls the background of the app name of notifications in notification panel
   - target: Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#ItemOpaquePlating
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#80303030"/>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource NotificationCardBg}" />
       - BorderThickness=1.2,1,1.2,1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#506F6F6F" Offset="0.35" /><GradientStop Color="#50656565" Offset="0.65" /><GradientStop Color="#65090909" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.35" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.65" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="1" /></LinearGradientBrush>
       - CornerRadius=25,25,30,30
       - // Main background of Notifications inside notification panel
   - target: Windows.UI.Xaml.Controls.Grid#StandardHeroContainer
@@ -194,9 +202,9 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#50303030" TintSaturation="1.5" />
+      - Background:=$ToastButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
       - RenderTransformOrigin=0.5,0.5
   - target: Windows.UI.Xaml.Controls.Button#DismissButton
@@ -208,11 +216,11 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#50303030" TintSaturation="1.5" />
+      - Background:=$ToastButton
       - Background@PointerOver:=<WindhawkBlur BlurAmount="11" TintColor="#A5C42B1C" TintSaturation="1.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="11" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
       - RenderTransformOrigin=0.5,0.5
   - target: Grid#TitleGrid > Windows.UI.Xaml.Controls.Button#SettingsButton
@@ -224,9 +232,9 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#30D3D3D3" TintSaturation="1.5" />
+      - Background:=$NotificationCardButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="1.3" ScaleY="1.25" />
       - RenderTransformOrigin=0.5,0.5
   - target: Grid#TitleGrid > Windows.UI.Xaml.Controls.Button#DismissButton
@@ -238,11 +246,11 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#30D3D3D3" TintSaturation="1.5" />
+      - Background:=$NotificationCardButton
       - Background@PointerOver:=<WindhawkBlur BlurAmount="11" TintColor="#B5C42B1C" TintSaturation="1.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="11" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="1.3" ScaleY="1.25" />
       - RenderTransformOrigin=0.5,0.5
   - target: Grid#GroupGrid > Windows.UI.Xaml.Controls.Button#SettingsButton
@@ -254,9 +262,9 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#50303030" TintSaturation="1.5" />
+      - Background:=$ToastButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="0.85" ScaleY="0.9" />
       - RenderTransformOrigin=0.5,0.5
   - target: Grid#GroupGrid > Windows.UI.Xaml.Controls.Button#DismissButton
@@ -268,11 +276,11 @@ controlStyles:
     styles:
       - CornerRadius=15
       - Margin=-10,0,10,0
-      - Background:=<WindhawkBlur BlurAmount="11" TintColor="#50303030" TintSaturation="1.5" />
+      - Background:=$ToastButton
       - Background@PointerOver:=<WindhawkBlur BlurAmount="11" TintColor="#B5C42B1C" TintSaturation="1.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="11" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - RenderTransform:=<ScaleTransform ScaleX="0.85" ScaleY="0.9" />
       - RenderTransformOrigin=0.5,0.5
   - target: ActionCenter.GroupTitleView#GroupTitle > Grid#GroupTitleGrid > TextBlock#Title
@@ -291,10 +299,10 @@ controlStyles:
   - target: Button#VerbButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius={{ max(17, min(34, VerbHyt * 0.5)) }}
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource SystemAccentColorLight1}" TintOpacity="0.5"/>
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="#90AFAFAF"/>
-      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="#90AFAFAF"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40FFFFFF" Offset="0.0" /><GradientStop Color="#40202020" Offset="0.3" /><GradientStop Color="#40202020" Offset="0.7" /><GradientStop Color="#40FFFFFF" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource VerbButtonHoverBg}" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource VerbButtonHoverBg}" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - MinHeight=40
   - target: Grid#CalendarCenterGrid
@@ -304,13 +312,13 @@ controlStyles:
       - CornerRadius=30
       - Margin=0,5,0,5
       - MinHeight=60
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60D3D3D3" Offset="0.2" /><GradientStop Color="#1FD3D3D3" Offset="0.35" /><GradientStop Color="#30797979" Offset="0.65" /><GradientStop Color="#653A3A3A" Offset="0.8" /><GradientStop Color="#653A3A3A" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.2" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
   - target: ScrollViewer#CalendarControlScrollViewer
     styles:
       - Background:=$ElementBG
       - CornerRadius=30
       - Margin=-10,11,-10,-14
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#50696969" Offset="0.5" /><GradientStop Color="#653C3C3C" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0.3,0.5,0.3,0.5
   - target: Border#CalendarHeaderMinimizedOverlay
     styles:
@@ -318,7 +326,7 @@ controlStyles:
       - CornerRadius=21
       - Margin=-9,-5,-9,-4
       - Height=45
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#60252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#60252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - BorderThickness=1
   - target: Windows.UI.Xaml.Controls.StackPanel#CalendarHeader
     styles:
@@ -330,9 +338,9 @@ controlStyles:
       - // Expand or collapse button in notification panel's bottom tray for expansion/collapse of full calender
   - target: Button#ExpandCollapseButton > ContentPresenter#ContentPresenter
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - CornerRadius=13
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
@@ -343,18 +351,18 @@ controlStyles:
       - // "Month,Year" button inside expanded calender section
   - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#PreviousButton > ContentPresenter#Text
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - CornerRadius=25
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
       - RenderTransform:=<ScaleTransform ScaleX="1.05" ScaleY="1" />
       - RenderTransformOrigin=0.5,0.5
       - // Previous button inside expanded section of calender
   - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#NextButton > ContentPresenter#Text
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - CornerRadius=25
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
       - RenderTransform:=<ScaleTransform ScaleX="1.05" ScaleY="1" />
       - RenderTransformOrigin=0.5,0.5
@@ -382,44 +390,44 @@ controlStyles:
       - CornerRadius=24.5
       - Margin=6,7,6,6
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#60252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#60252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#DecreaseTimeButton > ContentPresenter#ContentPresenter
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - CornerRadius=15
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
       - // Decrease time button in focus time tray (which is already inside bottom tray of win+N popup)
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#IncreaseTimeButton > ContentPresenter#ContentPresenter
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - CornerRadius=15
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
       - // Increase time button in focus time tray (which is already inside bottom tray of win+N popup)
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusControlGrid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#49D3D3D3"/>
+      - Background:=$PillButton
       - CornerRadius=14
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
       - // Focus button in focus time tray (which is already inside bottom tray of win+N popup)
   - target: Windows.UI.Xaml.Controls.Grid#ControlCenterRegion
     styles:
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
+      - Background:=$ControlCenterGlass
       - CornerRadius=45
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D9D9D9" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.02" /><GradientStop Color="#1A292929" Offset="0.2" /><GradientStop Color="#10393939" Offset="0.75" /><GradientStop Color="#453A3A3A" Offset="0.85" /><GradientStop Color="#65A0A0A0" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.02" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.75" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="0.85" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
       - Height=Auto
   - target: Windows.UI.Xaml.Controls.Grid#L1Grid > Border
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#25D3D3D3" Offset="0" /><GradientStop Color="#12A0A0A0" Offset="0.015" /><GradientStop Color="#12707070" Offset="0.025" /><GradientStop Color="#00000000" Offset="0.06" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.015" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.025" /><GradientStop Color="#00000000" Offset="0.06" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
       - // A layer that controls background of only first page (exclude expanded sections) of win+a popup but without bottom tray
   - target: ControlCenter.PaginatedToggleButton#ToggleButton
     styles:
@@ -431,7 +439,7 @@ controlStyles:
     styles:
       - CornerRadius=24
       - BorderThickness=1.2,1,1.2,1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1"><GradientStop Color="#40D3D3D3" Offset="0.0" /><GradientStop Color="#2C696969" Offset="0.3" /><GradientStop Color="#40303030" Offset="0.45" /><GradientStop Color="#40303030" Offset="0.55" /><GradientStop Color="#2C696969" Offset="0.7" /><GradientStop Color="#40C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.3" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.45" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.55" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - // Controls border & corner radius of button in action center like "Wifi", Bluetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
   - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -487,9 +495,9 @@ controlStyles:
     styles:
       - ActualHeight=>BrightnessButtonHyt
       - CornerRadius={{ max(20, min(34, BrightnessButtonHyt * 0.5)) }}
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#65D0D0D0" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - // Controls the bg, border, etc of brightness icon next to brightness slider
   - target: ScrollViewer > ScrollContentPresenter > Border > ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > Grid#ControlCenterRegion > ControlCenter.ControlCenterView#ControlCenterView > Grid#RootGrid > Grid#L1Grid > ContentControl#SlidersGroup > ContentPresenter > GridView#RootGridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > GridViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > ContentControl > ContentPresenter > ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter > Microsoft.UI.Xaml.Controls.AnimatedIcon
     styles:
@@ -500,9 +508,9 @@ controlStyles:
     styles:
       - ActualHeight=>VolButtonHyt
       - CornerRadius={{ max(20, min(34, VolButtonHyt * 0.5)) }}
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#65D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#65D0D0D0" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - // Controls the bg, border, etc of volume speaker button next to volume slider (it's used to turn off/on sound with a click)
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
@@ -511,7 +519,7 @@ controlStyles:
       - RadiusY=10
       - RadiusX=10
       - Margin=0,-2,20,0
-      - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60C0C0C0" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.8" /><GradientStop Color="#60C0C0C0" Offset="1" /></LinearGradientBrush>
+      - Stroke:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - StrokeThickness=1
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
     styles:
@@ -529,8 +537,8 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border
     styles:
       - CornerRadius=12
-      - Background:=<WindhawkBlur BlurAmount="3" TintColor="#2A0F0F0F"/>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A0D3D3D3" Offset="0.0" /><GradientStop Color="#60252525" Offset="0.28" /><GradientStop Color="#79101010" Offset="0.4" /><GradientStop Color="#79101010" Offset="0.6" /><GradientStop Color="#60252525" Offset="0.72" /><GradientStop Color="#A0C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource SliderThumbBg}" />
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - // The thumb on volume/brightness slider in action center
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border > Windows.UI.Xaml.Shapes.Ellipse#SliderInnerThumb
@@ -547,9 +555,9 @@ controlStyles:
   - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Button#VolumeL2Button > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=19
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - // Controls Bg & border of the "Select a sound output" button
   - target: Windows.UI.Xaml.Controls.ListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
@@ -568,9 +576,9 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Button[AutomationProperties.AutomationId=Microsoft.QuickAction.Battery] > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=18
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
   - target: Windows.UI.Xaml.Controls.TextBlock#IconOutline
     styles:
       - FontSize=25
@@ -593,9 +601,9 @@ controlStyles:
     styles:
       - CornerRadius=18
       - Padding=0
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - // Controls Bg, border, etc of Setting button at bottom tray in action center
   - target: Microsoft.UI.Xaml.Controls.AnimatedIcon#FooterButtonIcon
     styles:
@@ -616,7 +624,7 @@ controlStyles:
       - BorderThickness=0
   - target: Windows.UI.Xaml.Controls.ContentPresenter#PageHeader
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#25D3D3D3" Offset="0" /><GradientStop Color="#12A0A0A0" Offset="0.07" /><GradientStop Color="#12707070" Offset="0.13" /><GradientStop Color="#00000000" Offset="0.7" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.07" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.13" /><GradientStop Color="#00000000" Offset="0.7" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
       - // Makes the upper tray of expanded section of quick settings transparent
   - target: Windows.UI.Xaml.Controls.Button#BackButton
     styles:
@@ -628,9 +636,9 @@ controlStyles:
       - CornerRadius=25
       - RenderTransform:=<ScaleTransform ScaleX="0.95" ScaleY="0.93" />
       - RenderTransformOrigin=0.5,0.5
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#99D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#40101010" Offset="0.4" /><GradientStop Color="#40101010" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#99C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
       - // Control bg & borders of "Windows.UI.Xaml.Controls.Button#BackButton"
   - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
@@ -642,9 +650,9 @@ controlStyles:
     styles:
       - CornerRadius=21
       - Padding=11,3,11,4
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#40101010" Offset="0.4" /><GradientStop Color="#40101010" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
   - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
     styles:
       - FontSize=13
@@ -658,9 +666,9 @@ controlStyles:
   - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=18
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - // Bg & border for Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
   - target: NetworkUX.View.ConnectedNetwork > StackPanel > StackPanel > Button#DisconnectButton
     styles:
@@ -669,9 +677,9 @@ controlStyles:
   - target: NetworkUX.View.ConnectedNetwork > StackPanel > StackPanel > Button#DisconnectButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=15.5
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#60252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#60252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - // Bg & border for "Disconnect" button on connected Wi-Fi network
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
@@ -689,9 +697,9 @@ controlStyles:
     styles:
       - CornerRadius=21
       - Padding=11,3,11,4
-      - Background:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background:=$ActionCenterButton
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$SoftButtonBorder
       - // Bg, Border, etc for "More Bluetooth/Accessibility/Project/Power settings" button in their expanded sections
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
     styles:
@@ -756,16 +764,16 @@ controlStyles:
     styles:
       - Height=155
       - CornerRadius=50
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
+      - Background:=$ControlCenterGlass
       - Margin=0,0,0,11
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#40303030" Offset="0.1" /><GradientStop Color="#40303030" Offset="0.9" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.1" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.9" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - VerticalAlignment=Top
       - // Main layer behind media control popup
   - target: Grid#MediaTransportControlsRoot
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#25D3D3D3" Offset="0" /><GradientStop Color="#12A0A0A0" Offset="0.025" /><GradientStop Color="#12707070" Offset="0.05" /><GradientStop Color="#05505050" Offset="0.08" /><GradientStop Color="#00000000" Offset="0.14" /><GradientStop Color="#00000000" Offset="0.85" /><GradientStop Color="#12707070" Offset="0.95" /><GradientStop Color="#12AAAAAA" Offset="0.975" /><GradientStop Color="#25C5C5C5" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#50D3D3D3" Offset="0.05" /><GradientStop Color="#1F303030" Offset="0.25" /><GradientStop Color="#30303030" Offset="0.7" /><GradientStop Color="#653A3A3A" Offset="0.8" /><GradientStop Color="#595A5A5A" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.025" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.05" /><GradientStop Color="#00000000" Offset="0.14" /><GradientStop Color="#00000000" Offset="0.85" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.95" /><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0
       - CornerRadius=50
       - // Whitish layer in media controls popup
@@ -798,16 +806,16 @@ controlStyles:
       - HorizontalAlignment=Left
       - Padding=13,6,12,7.5
       - CornerRadius=25
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.485,0" EndPoint="0.515,1"><GradientStop Color="#50D3D3D3" Offset="0.0" /><GradientStop Color="#50303030" Offset="0.3" /><GradientStop Color="#50303030" Offset="0.5" /><GradientStop Color="#50303030" Offset="0.7" /><GradientStop Color="#50D3D3D3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0.485,0" EndPoint="0.515,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.3" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
-      - Background:=<WindhawkBlur BlurAmount="16" TintColor="#30707070"/>
+      - Background:=<WindhawkBlur BlurAmount="16" TintColor="{ThemeResource MediaInfoPillBg}" />
       - Margin=-10,-5,2,0
       - // Container holding the Titles & Channel name of the media playing in the media controls popup
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Foreground:=$TurnedOnBg
       - Background:=Transparent
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59505050" Offset="0.15" /><GradientStop Color="#50404040" Offset="0.28" /><GradientStop Color="#50202020" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.72" /><GradientStop Color="#50595959" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - BorderThickness=1
       - CornerRadius=10
       - Canvas.ZIndex=10
@@ -818,7 +826,7 @@ controlStyles:
     styles:
       - Foreground:=$TurnedOnBg
       - Background:=Transparent
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59505050" Offset="0.15" /><GradientStop Color="#50404040" Offset="0.28" /><GradientStop Color="#50202020" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.72" /><GradientStop Color="#50595959" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - BorderThickness=1
       - CornerRadius=10
       - Canvas.ZIndex=10
@@ -829,7 +837,7 @@ controlStyles:
     styles:
       - Foreground:=$TurnedOnBg
       - Background:=Transparent
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59505050" Offset="0.15" /><GradientStop Color="#50404040" Offset="0.28" /><GradientStop Color="#50202020" Offset="0.5" /><GradientStop Color="#50404040" Offset="0.72" /><GradientStop Color="#50595959" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - BorderThickness=1
       - CornerRadius=10
       - Canvas.ZIndex=10
@@ -847,10 +855,10 @@ controlStyles:
   - target: Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2
     styles:
       - BorderThickness=1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#60404040" Offset="0.15" /><GradientStop Color="#55404040" Offset="0.28" /><GradientStop Color="#65252525" Offset="0.5" /><GradientStop Color="#55404040" Offset="0.72" /><GradientStop Color="#60404040" Offset="0.85" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
       - CornerRadius=40
       - Margin=-1,0,-1,0
-      - Background:=<WindhawkBlur BlurAmount="5" TintColor="#1C0F0F0F" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
+      - Background:=$ControlCenterGlass
   - target: Grid#ToastContentExpandedGrid
     styles:
       - CornerRadius=40
@@ -863,7 +871,7 @@ controlStyles:
       - Background:=$GlassDark
       - BorderThickness=0.4,1,0.4,0.3
       - CornerRadius=33
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#70404040" Offset="0.2" /><GradientStop Color="#70101010" Offset="0.5" /><GradientStop Color="#70404040" Offset="0.8" /><GradientStop Color="#70D3D3D3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
       - Margin=-7,-3,-5,-5
   - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot, JumpViewUI.JumpListListViewItem > Grid#LayoutRoot, JumpViewUI.JumpListCategoryHeaderControl > Grid
     styles:
@@ -894,13 +902,13 @@ controlStyles:
   - target: ActionCenter.SeeMoreLessView#SeeMoreLessViewInstance > Button#SeeMoreLessButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=10
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#80303030" TintSaturation="1.5" />
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#60191919" Offset="0.4" /><GradientStop Color="#60191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource NotificationCardBg}" TintSaturation="1.5" />
+      - BorderBrush:=$GlassButtonBorder
       - BorderThickness:=1
   - target: Windows.UI.Xaml.Controls.ToolTip > Windows.UI.Xaml.Controls.ContentPresenter#LayoutRoot
     styles:
       - Background:=$GlassDark
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70D3D3D3" Offset="0.0" /><GradientStop Color="#59606060" Offset="0.17" /><GradientStop Color="#50393939" Offset="0.27" /><GradientStop Color="#60202020" Offset="0.5" /><GradientStop Color="#50393939" Offset="0.71" /><GradientStop Color="#50606060" Offset="0.83" /><GradientStop Color="#70C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.17" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.27" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.71" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.83" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - Padding={{ max(14, min(18.5, TooltipHeight * 0.25)) }},{{ max(8, min(12, TooltipHeight * 0.2)) }},{{ max(14, min(17, TooltipHeight * 0.25)) }},{{ max(9, min(12, TooltipHeight * 0.22)) }}
       - FontSize=14
@@ -992,7 +1000,7 @@ controlStyles:
       - Fill:=Transparent
   - target: SharePickerUI.ShareToApps > Windows.UI.Xaml.Controls.Grid#RootGrid
     styles:
-      - Background:=<WindhawkBlur BlurAmount="0" TintColor="#4C1E1E1E"/>
+      - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource ExpandedSectionBg}" />
       - CornerRadius=30
       - Margin=12,10,12,8
       - BorderThickness=1
@@ -1031,5 +1039,66 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Border#ScrollBarSeparator
     styles:
       - Visibility=Collapsed
+themeResourceVariables:
+  - AccentColor@Dark={ThemeResource SystemAccentColorLight1}
+  - AccentColor@Light={ThemeResource SystemAccentColorDark1}
+  - AccentColorHover@Dark={ThemeResource SystemAccentColorLight2}
+  - AccentColorHover@Light={ThemeResource SystemAccentColorDark2}
+  - AccentColorPressed@Dark={ThemeResource SystemAccentColorDark1}
+  - AccentColorPressed@Light={ThemeResource SystemAccentColorDark3}
+  - MainGlassBg@Dark=#200F0F0F
+  - MainGlassBg@Light=#33FFFFFF
+  - ControlCenterGlassBg@Dark=#1C0F0F0F
+  - ControlCenterGlassBg@Light=#2BFFFFFF
+  - TrayGlassBg@Dark=#50404040
+  - TrayGlassBg@Light=#4DF5F5F5
+  - ExpandedSectionBg@Dark=#4C1E1E1E
+  - ExpandedSectionBg@Light=#59F7F7F7
+  - ToggleOffBg@Dark=#40909090
+  - ToggleOffBg@Light=#2E787880
+  - ActionCenterButtonBg@Dark=#40303030
+  - ActionCenterButtonBg@Light=#47FFFFFF
+  - ToastButtonBg@Dark=#50303030
+  - ToastButtonBg@Light=#52FFFFFF
+  - NotificationCardButtonBg@Dark=#30D3D3D3
+  - NotificationCardButtonBg@Light=#38787880
+  - PillButtonBg@Dark=#49D3D3D3
+  - PillButtonBg@Light=#40EBEBF0
+  - DndButtonNormalBg@Dark=#50C3C3C3
+  - DndButtonNormalBg@Light=#45E5E5EA
+  - ClearAllDisabledBg@Dark=#25D3D3D3
+  - ClearAllDisabledBg@Light=#1F787880
+  - NotificationGroupHeaderBg@Dark=#4ABFBFBF
+  - NotificationGroupHeaderBg@Light=#52F5F5F5
+  - NotificationCardBg@Dark=#80303030
+  - NotificationCardBg@Light=#7AFFFFFF
+  - VerbButtonHoverBg@Dark=#90AFAFAF
+  - VerbButtonHoverBg@Light=#4D3C3C43
+  - SliderThumbBg@Dark=#2A0F0F0F
+  - SliderThumbBg@Light=#B3FFFFFF
+  - MediaInfoPillBg@Dark=#30707070
+  - MediaInfoPillBg@Light=#40FFFFFF
+  - FlyoutBorderEdge@Dark=#50808080
+  - FlyoutBorderEdge@Light=#A6FFFFFF
+  - ElementBorderMid@Dark=#50606060
+  - ElementBorderMid@Light=#1F3C3C43
+  - OuterPanelBorderTop@Dark=#70D3D3D3
+  - OuterPanelBorderTop@Light=#CCFFFFFF
+  - OuterPanelBorderMid@Dark=#50404040
+  - OuterPanelBorderMid@Light=#1C000000
+  - OuterPanelBorderBottom@Dark=#653A3A3A
+  - OuterPanelBorderBottom@Light=#29000000
+  - ButtonBorderBrightEdge@Dark=#90FFFFFF
+  - ButtonBorderBrightEdge@Light=#D9FFFFFF
+  - ButtonBorderSoftEdge@Dark=#49D3D3D3
+  - ButtonBorderSoftEdge@Light=#99FFFFFF
+  - ButtonBorderMid@Dark=#50252525
+  - ButtonBorderMid@Light=#1A3C3C43
+  - ButtonBorderDarkCore@Dark=#60191919
+  - ButtonBorderDarkCore@Light=#24000000
+  - TopGlassSheenBright@Dark=#25D3D3D3
+  - TopGlassSheenBright@Light=#59FFFFFF
+  - TopGlassSheenSoft@Dark=#12A0A0A0
+  - TopGlassSheenSoft@Light=#24FFFFFF
 ```
 </details>
