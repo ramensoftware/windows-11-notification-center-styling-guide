@@ -251,14 +251,6 @@ controlStyles:
       - FontFamily=vivo Sans EN VF
       - Margin=0,3,0,0
       - FontWeight=600
-  - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView
-    styles:
-      - VerticalAlignment=Center
-      - Height=20
-      - Margin=130,-60,0,0
-      - Width=Auto
-      - HorizontalAlignment=Right
-      - Visibility=2
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton
     styles:
       - Width=40
@@ -662,14 +654,6 @@ controlStyles:
       - FontFamily=vivo Sans EN VF
       - Margin=0,3,0,0
       - FontWeight=600
-  - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView
-    styles:
-      - VerticalAlignment=Center
-      - Height=20
-      - Margin=130,-60,0,0
-      - Width=Auto
-      - HorizontalAlignment=Right
-      - Visibility=2
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton
     styles:
       - Width=40
