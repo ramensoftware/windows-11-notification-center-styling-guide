@@ -120,6 +120,7 @@ Notification Center Styler mod. The following themes are available:
 | [Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/README.md) | [![Windows 8.1 Notifications](Themes/Windows%208.1%20Notifications/screenshot-small.png)](Themes/Windows%208.1%20Notifications/screenshot.png)
 | [Luminosity](Themes/Luminosity/README.md) | [![Luminosity](Themes/Luminosity/screenshot-small.png)](Themes/Luminosity/screenshot.png)
 | [LiquidMinimal](Themes/LiquidMinimal/README.md) | [![LiquidMinimal](Themes/LiquidMinimal/screenshot-small.png)](Themes/LiquidMinimal/screenshot.png)
+| [iULayAcrylic](Themes/iULayAcrylic/README.md) | [![iULayAcrylic](Themes/iULayAcrylic/screenshot-small.png)](Themes/iULayAcrylic/screenshot.png)
 
 ## Style examples
 
