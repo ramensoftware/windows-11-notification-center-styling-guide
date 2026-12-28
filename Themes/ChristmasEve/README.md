@@ -66,6 +66,9 @@ controlStyles:
       - 'BorderBrush:=$Ribbon'
       - 'BorderThickness=1.5'
       - 'CornerRadius=12'
+  - target: 'MenuFlyoutPresenter'
+    styles:
+      - 'CornerRadius=12'
   - target: 'Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2'
     styles:
       - 'Background:=$Panel'
