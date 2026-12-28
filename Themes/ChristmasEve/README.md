@@ -100,10 +100,7 @@ controlStyles:
   - target: 'ContentPresenter#PageContent > Grid > Border'
     styles:
       - 'Background=Transparent'
-  - target: 'QuickActions.ControlCenter.AccessibleWindow#PageWindow > ContentPresenter > Grid#FullScreenPageRoot'
-    styles:
-      - 'Background=Transparent'
-  - target: 'QuickActions.ControlCenter.AccessibleWindow#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader'
+  - target: 'Grid#FullScreenPageRoot, ContentPresenter#PageHeader'
     styles:
       - 'Background=Transparent'
   - target: 'ScrollViewer#ListContent'
