@@ -81,6 +81,9 @@ controlStyles:
       - 'BorderBrush:=$Ribbon'
       - 'BorderThickness=1.5'
       - 'CornerRadius=16'
+  - target: 'Grid#ToastContentExpandedGrid'
+    styles:
+      - 'CornerRadius=16'
   - target: 'ScrollViewer#CalendarControlScrollViewer'
     styles:
       - 'Background=Transparent'
