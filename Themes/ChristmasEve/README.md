@@ -106,8 +106,5 @@ controlStyles:
   - target: 'ScrollViewer#ListContent'
     styles:
       - 'Background=Transparent'
-  - target: 'ActionCenter.FlexibleToastView#FlexibleNormalToastView'
-    styles:
-      - 'Background=Transparent'
 ```
 </details>
