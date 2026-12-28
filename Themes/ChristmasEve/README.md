@@ -14,18 +14,9 @@ Pine-to-midnight panels with a ribbon border for the notification center, calend
 - Highlights that follow the Windows accent color look best with a red accent such as `#B01E36`.
 - Matching themes: [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/blob/main/Themes/ChristmasEve/README.md), [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ChristmasEve/README.md), [File Explorer](https://github.com/ramensoftware/windows-11-file-explorer-styling-guide/blob/main/Themes/ChristmasEve/README.md).
 
-## Theme selection
-
-The theme is integrated into the mod and can be selected directly from the mod's
-settings:
-
-* Open the Windows 11 Notification Center Styler mod in Windhawk.
-* Go to the "Settings" tab.
-* Select the theme and save the settings.
-
 ## Manual installation
 
-The theme styles can also be imported manually. To do that, follow these steps:
+The theme styles can be imported manually. To do that, follow these steps:
 
 * Open the Windows 11 Notification Center Styler mod in Windhawk.
 * Go to the "Settings" tab and select "Textual mode".
