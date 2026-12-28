@@ -74,7 +74,8 @@ controlStyles:
       - 'CornerRadius=16'
   - target: 'Grid#ToastContentExpandedGrid'
     styles:
-      - 'CornerRadius=16'
+      - 'CornerRadius=14.5'
+      - 'Margin=1.5'
   - target: 'ScrollViewer#CalendarControlScrollViewer'
     styles:
       - 'Background=Transparent'
