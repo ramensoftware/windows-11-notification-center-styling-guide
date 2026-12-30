@@ -9,6 +9,7 @@
 ## Notification Center
 
 ![Control Center](screenshotcontrolcenter.png)
+![Redesigned Media Player](screenshotRededignedMediaPlayer.png)
 ![Notification Center](screenshotnotificationcenter.png)
 ![Empty / DND Notification Center](screenshotdndnotificationcenter.png)
 ![Notification Popups](screenshotnotifications.png)
@@ -34,6 +35,7 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
+theme: ''
 styleConstants:
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="1" /></LinearGradientBrush>
   - overlay=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
@@ -57,6 +59,24 @@ styleConstants:
   - PillButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.35" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.65" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
   - GlassButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource OuterPanelBorderTop}" Offset="1" /></LinearGradientBrush>
   - SoftButtonBorder=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
+  - // Dynamic Media Player layout metrics anchored to MediaTransportControlsRegion ActualWidth (MediaCardW)
+  - MediaW=(MediaCardW==``?360:MediaCardW)
+  - MediaH=(max(162,min(210,$MediaW*0.478)))
+  - MediaCardRadius=(max(35,min(45,$MediaH*0.25)))
+  - MediaArtSize=(max(122,min(168,$MediaW*0.372)))
+  - MediaArtRadius=(max(16,min(26,$MediaCardRadius-14)))
+  - MediaArtLeft=(max(-18,min(-8,-($MediaW*0.033))))
+  - MediaRightColX=($MediaArtLeft+$MediaArtSize+max(12,min(18,$MediaW*0.039)))
+  - MediaRightEdge=(max(-20,min(-10,-($MediaW*0.039))))
+  - MediaAppTop=(max(4,min(10,$MediaH*0.035)))
+  - MediaTextTop=(max(24,min(36,$MediaH*0.163)))
+  - MediaPillBottom=(max(-8,min(-2,-($MediaH*0.023))))
+  - MediaSideBtn=(max(34,min(46,$MediaW*0.1055)))
+  - MediaPlayBtn=(max(38,min(52,$MediaW*0.1167)))
+  - MediaPillSpacing=(max(6,min(12,$MediaW*0.022)))
+  - MediaPillPadX=(max(6,min(12,$MediaW*0.022)))
+  - MediaPillPadY=(max(3,min(6,$MediaH*0.023)))
+  - MediaPillRadius=(MediaPillH==``?26:max(23,min(33,MediaPillH*0.55)))
 controlStyles:
   - target: Grid#LayoutRoot
     styles:
@@ -79,6 +99,7 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.ContentPresenter
     styles:
       - BorderThickness=0
+      - // Important to not break things in Control Center
   - target: Windows.UI.Xaml.Controls.Control > Windows.UI.Xaml.Controls.Border
     styles:
       - CornerRadius=20
@@ -87,10 +108,14 @@ controlStyles:
       - BorderThickness=0
       - Background=Transparent
       - // Bottom tray for expanded sections of "Bluetooth", "Accessibility", "Project" & "Select a sound output"
-  - target: Windows.UI.Xaml.Controls.ScrollContentPresenter#ScrollContentPresenter
+  - target: ActionCenter.NotificationListView#MainListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter
     styles:
       - Margin=1,0,2,0
-      - // Entire inside content of notification panel, calender
+      - // Inside content of notification panel
+  - target: ScrollViewer#CalendarControlScrollViewer > Border > Grid > ScrollContentPresenter#ScrollContentPresenter
+    styles:
+      - Margin=1,0,2,0
+      - // Inside content of calendar
   - target: Windows.UI.Xaml.Controls.Primitives.ScrollBar#VerticalScrollBar
     styles:
       - Visibility=1
@@ -304,6 +329,37 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - MinHeight=40
+  - target: ActionCenter.MultiLineTextBox#Edit
+    styles:
+      - CornerRadius=16
+      - // "Type a reply" text box inside notifications
+  - target: ActionCenter.MultiLineTextBox#Edit > Grid@CommonStates > Border#BorderElement
+    styles:
+      - CornerRadius=16
+      - Background@Normal:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#50404040" TintSaturation="1.5" />
+      - Background@Focused:=<WindhawkBlur BlurAmount="12" TintColor="#60202020" TintSaturation="1.5" />
+      - Background@Disabled:=<WindhawkBlur BlurAmount="12" TintColor="#25303030" TintSaturation="1.5" />
+      - BorderThickness=1
+      - BorderBrush@Normal:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush@PointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
+      - BorderBrush@Focused:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - // Bg & border of "Type a reply" box inside notifications
+  - target: ActionCenter.EditView > Grid#MainGrid > Button#BuddyButton
+    styles:
+      - ActualHeight=>BuddyHyt
+      - // "Send" button next to "Type a reply" box inside notifications
+  - target: ActionCenter.EditView > Grid#MainGrid > Button#BuddyButton > ContentPresenter#ContentPresenter@CommonStates
+    styles:
+      - CornerRadius={{ max(14, min(30, BuddyHyt * 0.5)) }}
+      - Background@Normal:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5"/>
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.65"/>
+      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.7"/>
+      - Background@Disabled:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource ClearAllDisabledBg}" TintSaturation="1.5"/>
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=12
+      - Padding:=4,-1,4,0
+      - // Bg, border, etc of "Send" button
   - target: Grid#CalendarCenterGrid
     styles:
       - Background:=$GlassDark
@@ -672,9 +728,9 @@ controlStyles:
   - target: NetworkUX.View.SettingsListViewItem > * > StackPanel > StackPanel > Button[5], NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[1], NetworkUX.View.VPNPreCFE > StackPanel > StackPanel > Button, Button#MbbConnectButton, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonOk]
     styles:
       - CornerRadius=15.5
-      - // Wi-Fi "Connect", matched by position since it has no name and its automation ID changes per network, and the first button of Wi-Fi sign-in prompts, such as "Next"
-      - // "Connect" of VPN and cellular networks
-      - // "Connect" and "Yes" while pairing Bluetooth devices
+      - // Wi-Fi "Connect", matched by position since it has no name and its automation ID changes per network, and the first button of sign-in prompts, such as "Next"
+      - // VPN and cellular networks "Connect"
+      - // Bluetooth "Connect" and "Yes" while pairing
   - target: NetworkUX.View.SettingsListViewItem > * > StackPanel > StackPanel > Button[5] > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[1] > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.VPNPreCFE > StackPanel > StackPanel > Button > ContentPresenter#ContentPresenter@CommonStates, Button#MbbConnectButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonOk] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
@@ -687,9 +743,9 @@ controlStyles:
   - target: NetworkUX.View.SettingsListViewItem > * > Button#CancelButton, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[2], Button#DisconnectButton, Button#MbbDisconnectButton, Button[AutomationProperties.AutomationId=ButtonDisconnect], Button[AutomationProperties.AutomationId=ButtonCancel], Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonRemoveDevice], Border#WADFeatureFooter > Grid > Button[2]
     styles:
       - CornerRadius=15.5
-      - // "Cancel" while connecting, the second button of Wi-Fi sign-in prompts, such as "Cancel", and "Disconnect" of Wi-Fi, VPN and cellular networks
-      - // "Disconnect", "Cancel" and "Remove device" of Bluetooth devices and wireless displays
-      - // "Disconnect" in the Cast page footer, which has no name or automation ID
+      - // Wi-Fi, VPN and cellular networks "Cancel" while connecting, the second button of sign-in prompts, such as "Cancel", and "Disconnect"
+      - // Bluetooth devices and wireless displays "Disconnect", "Cancel" and "Remove device"
+      - // Cast page footer "Disconnect", which has no name or automation ID
   - target: NetworkUX.View.SettingsListViewItem > * > Button#CancelButton > ContentPresenter#ContentPresenter@CommonStates, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates, Button#DisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button#MbbDisconnectButton > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonDisconnect] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonCancel] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet] > ContentPresenter#ContentPresenter@CommonStates, Button[AutomationProperties.AutomationId=ButtonRemoveDevice] > ContentPresenter#ContentPresenter@CommonStates, Border#WADFeatureFooter > Grid > Button[2] > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=15.5
@@ -780,38 +836,70 @@ controlStyles:
       - Canvas.ZIndex=1
   - target: Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion
     styles:
-      - Height=155
-      - CornerRadius=50
+      - ActualWidth=>MediaCardW
+      - Height={{$MediaH}}
+      - CornerRadius={{$MediaCardRadius}}
       - Background:=$ControlCenterGlass
-      - Margin=0,0,0,11
+      - Margin=0,0,0,{{max(9,min(14,$MediaH*0.064))}}
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.1" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.9" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - VerticalAlignment=Top
       - // Main layer behind media control popup
   - target: Grid#MediaTransportControlsRoot
     styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.025" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.05" /><GradientStop Color="#00000000" Offset="0.14" /><GradientStop Color="#00000000" Offset="0.85" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.95" /><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="1" /></LinearGradientBrush>
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="0.8" /><GradientStop Color="{ThemeResource OuterPanelBorderBottom}" Offset="1" /></LinearGradientBrush>
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.03" /><GradientStop Color="#00000000" Offset="0.16" /><GradientStop Color="#00000000" Offset="0.82" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.95" /><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=0
-      - CornerRadius=50
-      - // Whitish layer in media controls popup
-  - target: Windows.UI.Xaml.Controls.Grid#ThumbnailImage
-    styles:
-      - Visibility=0
-      - Margin=2,-5,1,0
-      - RenderTransform:=<ScaleTransform ScaleX="1.3" ScaleY="1.3" />
-      - RenderTransformOrigin=0.5,0.5
-      - Padding=2,0,0,0
-      - // Thumbnail of media playing inside media control popup
-  - target: Windows.UI.Xaml.Controls.TextBlock#AppNameText
-    styles:
-      - FontSize=14
-      - // Size of app name in media controls popup
+      - CornerRadius={{$MediaCardRadius}}
+      - // Subtle specular sheen inside media controls popup
   - target: Windows.UI.Xaml.Controls.Image#IconImage
     styles:
-      - Height=24
-      - Width=24
-      - // Height & width of app icon in media controls popup
+      - Visibility=Collapsed
+      - // Hide app icon so app name sits cleanly above song title
+  - target: Windows.UI.Xaml.Controls.TextBlock#AppNameText
+    styles:
+      - FontSize={{max(11.5,min(14,$MediaW*0.0347))}}
+      - Opacity=0.78
+      - Margin={{$MediaRightColX}},{{$MediaAppTop}},0,0
+      - // Media source/app name aligned flush with right-hand track info column
+  - target: ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > ControlCenter.MediaTransportControls#MediaTransportControls > Grid#MediaTransportControlsRegion > Grid#MediaTransportControlsRoot > Grid > Button#SessionSwitchButton > Grid > ContentPresenter#ContentPresenter
+    styles:
+      - CornerRadius={{SessionBtnH==``?16:max(14,min(25,SessionBtnH*0.5))}}
+      - Background:=$ActionCenterButton
+      - BorderThickness=1
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.38" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.62" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.75" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
+      - // Controls Bg, border, etc of Session Switch button at top-right in Media Player.
+  - target: ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > ControlCenter.MediaTransportControls#MediaTransportControls > Grid#MediaTransportControlsRegion > Grid#MediaTransportControlsRoot > Grid > Button#SessionSwitchButton > Grid@CommonStates
+    styles:
+      - ActualHeight=>SessionBtnH
+      - RenderTransform:=<ScaleTransform ScaleX="1.28" ScaleY="1.28" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.32" ScaleY="1.32" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - // Controls the touch/bounce animation of Session switch button in Media Player.
+  - target: Windows.UI.Xaml.Controls.Grid#AlbumTextAndArtContainer
+    styles:
+      - Grid.Row=0
+      - Grid.RowSpan=3
+      - Height=Auto
+      - VerticalAlignment=Stretch
+      - Margin=0
+      - // Spans full card height so large left album art centers cleanly
+  - target: Windows.UI.Xaml.Controls.Grid#ThumbnailImage
+    styles:
+      - Visibility=Visible
+      - Grid.Column=0
+      - Grid.ColumnSpan=2
+      - Width={{$MediaArtSize}}
+      - Height={{$MediaArtSize}}
+      - CornerRadius={{$MediaArtRadius}}
+      - HorizontalAlignment=Left
+      - VerticalAlignment=Center
+      - Margin={{$MediaArtLeft}},0,0,0
+      - Padding=0
+      - // Large sharp square album artwork anchored on the left (concentric radius inside card)
+  - target: Windows.UI.Xaml.Controls.Grid#ThumbnailImage > Windows.UI.Xaml.Controls.Border
+    styles:
+      - CornerRadius={{$MediaArtRadius}}
   - target: ContentPresenter#Content > StackPanel > TextBlock#TitleText
     styles:
       - FontSize=13
@@ -820,48 +908,122 @@ controlStyles:
       - FontSize=13
   - target: Windows.UI.Xaml.Controls.StackPanel#PrimaryAndSecondaryTextContainer
     styles:
-      - VerticalAlignment=Center
+      - Grid.Column=0
+      - Grid.ColumnSpan=2
+      - HorizontalAlignment=Stretch
+      - VerticalAlignment=Top
+      - Margin={{$MediaRightColX}},{{$MediaTextTop}},{{$MediaRightEdge}},0
+      - Padding=0
+      - Background=Transparent
+      - BorderThickness=0
+      - CornerRadius=0
+      - // Track title & artist directly on main glass surface with dynamic right-column width
+  - target: Windows.UI.Xaml.Controls.StackPanel#PrimaryAndSecondaryTextContainer > Windows.UI.Xaml.Controls.TextBlock#TitleText
+    styles:
+      - FontSize={{max(15.5,min(20,$MediaW*0.0472))}}
+      - FontWeight=Bold
+      - TextTrimming=CharacterEllipsis
+      - MaxLines=1
+      - // Prominent song title
+  - target: Windows.UI.Xaml.Controls.StackPanel#PrimaryAndSecondaryTextContainer > Windows.UI.Xaml.Controls.TextBlock#SubtitleText
+    styles:
+      - FontSize={{max(12,min(15,$MediaW*0.0361))}}
+      - Opacity=0.8
+      - TextTrimming=CharacterEllipsis
+      - MaxLines=1
+      - Margin=0,{{max(1,min(3,$MediaH*0.012))}},0,0
+      - // Secondary artist name
+  - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView
+    styles:
       - HorizontalAlignment=Left
-      - Padding=13,6,12,7.5
-      - CornerRadius=25
-      - BorderBrush:=<LinearGradientBrush StartPoint="0.485,0" EndPoint="0.515,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.3" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
+      - VerticalAlignment=Bottom
+      - Width=Auto
+      - Height=Auto
+      - Margin={{$MediaRightColX}},0,{{$MediaRightEdge}},{{$MediaPillBottom}}
+      - Padding=0
+      - Canvas.ZIndex=5
+      - // Positions unified playback pill cleanly below track info with zero overlap
+  - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView > Windows.UI.Xaml.Controls.ItemsPresenter > Windows.UI.Xaml.Controls.StackPanel
+    styles:
+      - ActualHeight=>MediaPillH
+      - Orientation=Horizontal
+      - HorizontalAlignment=Center
+      - VerticalAlignment=Center
+      - Spacing={{$MediaPillSpacing}}
+      - Padding={{$MediaPillPadX}},{{$MediaPillPadY}},{{$MediaPillPadX}},{{$MediaPillPadY}}
+      - CornerRadius={{$MediaPillRadius}}
+      - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource MediaPillBg}" TintSaturation="1.5" />
       - BorderThickness=1.2,1,1.2,1
-      - Background:=<WindhawkBlur BlurAmount="16" TintColor="{ThemeResource MediaInfoPillBg}" />
-      - Margin=-10,-5,2,0
-      - // Container holding the Titles & Channel name of the media playing in the media controls popup
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60D3D3D3" Offset="0.0" /><GradientStop Color="#60505050" Offset="0.28" /><GradientStop Color="#60202020" Offset="0.4" /><GradientStop Color="#60202020" Offset="0.6" /><GradientStop Color="#60505050" Offset="0.72" /><GradientStop Color="#60D3D3D3" Offset="1" /></LinearGradientBrush>
+      - // Unified frosted pill container wrapping Previous, Play/Pause, and Next
+  - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView > Windows.UI.Xaml.Controls.ItemsPresenter > Windows.UI.Xaml.Controls.StackPanel > Windows.UI.Xaml.Controls.ListViewItem
+    styles:
+      - MinWidth=0
+      - Width=Auto
+      - MinHeight=0
+      - Height=Auto
+      - Padding=0
+      - Margin=0
+      - HorizontalContentAlignment=Center
+      - VerticalContentAlignment=Center
+      - // Removes stock wide item spacing so all three buttons fit inside the pill
+  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton
+    styles:
+      - Width={{$MediaSideBtn}}
+      - Height={{$MediaSideBtn}}
+      - MinWidth=0
+      - Padding=0
+      - Margin=0
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Foreground:=$TurnedOnBg
-      - Background:=Transparent
-      - BorderBrush:=$GlassButtonBorder
-      - BorderThickness=1
-      - CornerRadius=10
+      - Foreground:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" />
+      - Background@Normal:=Transparent
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.16" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.26" />
+      - BorderThickness=0
+      - CornerRadius={{$MediaSideBtn*0.5}}
+      - Width={{$MediaSideBtn}}
+      - Height={{$MediaSideBtn}}
       - Canvas.ZIndex=10
-      - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.2" />
-      - RenderTransformOrigin=0.5,0.5
-      - // Previous button in media controls
+      - // Previous button inside unified pill
+  - target: Windows.UI.Xaml.Controls.Button#PlayPauseButton
+    styles:
+      - Width={{$MediaPlayBtn}}
+      - Height={{$MediaPlayBtn}}
+      - MinWidth=0
+      - Padding=0
+      - Margin=0
   - target: Windows.UI.Xaml.Controls.Button#PlayPauseButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Foreground:=$TurnedOnBg
-      - Background:=Transparent
-      - BorderBrush:=$GlassButtonBorder
-      - BorderThickness=1
-      - CornerRadius=10
+      - Foreground:=<SolidColorBrush Color="{ThemeResource MediaPlayBtnFg}" />
+      - Background@Normal:=<SolidColorBrush Color="{ThemeResource MediaPlayBtnBg}" Opacity="0.95" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource MediaPlayBtnBgHover}" Opacity="1" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource MediaPlayBtnBgPressed}" Opacity="0.9" />
+      - BorderThickness=0
+      - CornerRadius={{$MediaPlayBtn*0.5}}
+      - Width={{$MediaPlayBtn}}
+      - Height={{$MediaPlayBtn}}
       - Canvas.ZIndex=10
-      - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.2" />
-      - RenderTransformOrigin=0.5,0.5
-      - // Play & Pause button in media controls
+      - // Prominent circular Play/Pause button in center of unified pill
+  - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton
+    styles:
+      - Width={{$MediaSideBtn}}
+      - Height={{$MediaSideBtn}}
+      - MinWidth=0
+      - Padding=0
+      - Margin=0
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
-      - Foreground:=$TurnedOnBg
-      - Background:=Transparent
-      - BorderBrush:=$GlassButtonBorder
-      - BorderThickness=1
-      - CornerRadius=10
+      - Foreground:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" />
+      - Background@Normal:=Transparent
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.16" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.26" />
+      - BorderThickness=0
+      - CornerRadius={{$MediaSideBtn*0.5}}
+      - Width={{$MediaSideBtn}}
+      - Height={{$MediaSideBtn}}
       - Canvas.ZIndex=10
-      - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.2" />
-      - RenderTransformOrigin=0.5,0.5
-      - // Next button in media controls
+      - // Next button inside unified pill
   - target: Grid#ToastPeekRegion
     styles:
       - Background=Transparent
@@ -1094,8 +1256,18 @@ themeResourceVariables:
   - VerbButtonHoverBg@Light=#4D3C3C43
   - SliderThumbBg@Dark=#2A0F0F0F
   - SliderThumbBg@Light=#B3FFFFFF
-  - MediaInfoPillBg@Dark=#30707070
-  - MediaInfoPillBg@Light=#40FFFFFF
+  - MediaPillBg@Dark=#40909090
+  - MediaPillBg@Light=#4DCCCCCC
+  - MediaControlIconFg@Dark=#F2FFFFFF
+  - MediaControlIconFg@Light=#E6141414
+  - MediaPlayBtnBg@Dark=#F0EAE6F0
+  - MediaPlayBtnBg@Light=#E61C1C1E
+  - MediaPlayBtnBgHover@Dark=#FFFFFFFF
+  - MediaPlayBtnBgHover@Light=#FF2C2C2E
+  - MediaPlayBtnBgPressed@Dark=#D9DCD6E0
+  - MediaPlayBtnBgPressed@Light=#FF000000
+  - MediaPlayBtnFg@Dark=#FF141414
+  - MediaPlayBtnFg@Light=#FFFFFFFF
   - FlyoutBorderEdge@Dark=#50808080
   - FlyoutBorderEdge@Light=#A6FFFFFF
   - ElementBorderMid@Dark=#50606060
