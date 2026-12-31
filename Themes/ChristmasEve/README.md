@@ -1,0 +1,119 @@
+# ChristmasEve theme for Windows 11 Notification Center Styler
+
+Pine-to-midnight panels with a ribbon border for the notification center, calendar, quick settings, media controls, notifications and jump lists.
+
+**Author**: [Remoan-Toumani](https://github.com/Remoan-Toumani)
+
+![Screenshot](screenshot.png)
+
+![Screenshot](screenshotcontrolcenter.png)
+
+## Notes
+
+- In light mode, the panels, notifications, jump lists and menus keep the dark theme colors.
+- Tested on Windows 11 build 26300 at 125% scaling.
+- Highlights that follow the Windows accent color look best with a red accent such as `#B01E36`.
+- Matching themes: [Taskbar](https://github.com/ramensoftware/windows-11-taskbar-styling-guide/blob/main/Themes/ChristmasEve/README.md), [Start Menu](https://github.com/ramensoftware/windows-11-start-menu-styling-guide/blob/main/Themes/ChristmasEve/README.md), [File Explorer](https://github.com/ramensoftware/windows-11-file-explorer-styling-guide/blob/main/Themes/ChristmasEve/README.md).
+
+## Manual installation
+
+The theme styles can be imported manually. To do that, follow these steps:
+
+* Open the Windows 11 Notification Center Styler mod in Windhawk.
+* Go to the "Settings" tab and select "Textual mode".
+* Copy the content below to the text box and click "Save settings".
+
+<details>
+<summary>Content to import (click to expand)</summary>
+
+```yaml
+styleConstants:
+  - 'Panel=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#FA0B3528"/><GradientStop Offset="0.55" Color="#FA0A2230"/><GradientStop Offset="1" Color="#FA0C1B38"/></LinearGradientBrush>'
+  - 'Ribbon=<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#FFE23B4E"/><GradientStop Offset="0.5" Color="#FFF6CF73"/><GradientStop Offset="1" Color="#FF2FA567"/></LinearGradientBrush>'
+controlStyles:
+  - target: 'Grid#NotificationCenterGrid'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=16'
+      - 'RequestedTheme=Dark'
+  - target: 'Grid#CalendarCenterGrid'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=16'
+      - 'RequestedTheme=Dark'
+  - target: 'Grid#ControlCenterRegion'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=16'
+      - 'RequestedTheme=Dark'
+  - target: 'Windows.UI.Xaml.Controls.Grid#MediaTransportControlsRegion'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=16'
+      - 'RequestedTheme=Dark'
+  - target: 'Border#JumpListRestyledAcrylic'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=14'
+  - target: 'MenuFlyoutPresenter > Border'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=12'
+      - 'RequestedTheme=Dark'
+  - target: 'MenuFlyoutPresenter'
+    styles:
+      - 'CornerRadius=12'
+  - target: 'Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2'
+    styles:
+      - 'Background:=$Panel'
+      - 'BorderBrush:=$Ribbon'
+      - 'BorderThickness=1.5'
+      - 'CornerRadius=16'
+  - target: 'ActionCenter.FlexibleToastView > Grid#MainGrid, Grid#JumpListGrid'
+    styles:
+      - 'RequestedTheme=Dark'
+  - target: 'Grid#ToastContentExpandedGrid'
+    styles:
+      - 'CornerRadius=14.5'
+      - 'Margin=1.5'
+  - target: 'ScrollViewer#CalendarControlScrollViewer'
+    styles:
+      - 'Background=Transparent'
+  - target: 'Border#CalendarHeaderMinimizedOverlay'
+    styles:
+      - 'Background=Transparent'
+  - target: 'ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid'
+    styles:
+      - 'Background=Transparent'
+  - target: 'Windows.UI.Xaml.Controls.Grid#L1Grid > Border'
+    styles:
+      - 'Background=Transparent'
+  - target: 'Grid#MediaTransportControlsRoot'
+    styles:
+      - 'Background=Transparent'
+  - target: 'ContentPresenter#PageContent'
+    styles:
+      - 'Background=Transparent'
+  - target: 'ContentPresenter#PageContent > Grid > Border'
+    styles:
+      - 'Background=Transparent'
+  - target: 'Grid#FullScreenPageRoot, ContentPresenter#PageHeader'
+    styles:
+      - 'Background=Transparent'
+  - target: 'ScrollViewer#ListContent'
+    styles:
+      - 'Background=Transparent'
+```
+</details>
