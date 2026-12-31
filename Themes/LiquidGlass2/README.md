@@ -1148,14 +1148,32 @@ controlStyles:
     styles:
       - Transitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="False" FromHorizontalOffset="-30" FromVerticalOffset="20" /></TransitionCollection>
       - // Win+X-style slide-in for all Jump List items (recent/tasks + app/pin/close)
-  - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot > Border#BackgroundBorder
+  - target: JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
     styles:
       - CornerRadius=12
-      - // One of the targets for a few of the whitish highlights that appears when you hover over anything (from taskbar apps) inside jump list popup
-  - target: JumpViewUI.JumpListListViewItem > Grid#LayoutRoot > Border#BackgroundBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@Normal:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
+      - // Hover highlight pill for system Jump List items (app name, pin/unpin, close window)
+  - target: JumpViewUI.JumpListListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
     styles:
       - CornerRadius=12
-      - // Another one of the targets for a few of the whitish highlights that appears when you hover over anything (from taskbar apps) inside jump list popup
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@Normal:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
+      - // Hover highlight pill for Jump List items (recent files, tasks)
   - target: MenuFlyoutPresenter
     styles:
       - CornerRadius={{MenuHyt==``?23:MenuHyt>200?max(35,min(45,MenuHyt*0.1)):MenuHyt>=80?max(32.5,min(42.5,MenuHyt*0.1625)):max(23,min(26,MenuHyt*0.2875))}}
@@ -1170,6 +1188,49 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.MenuFlyoutItem, Windows.UI.Xaml.Controls.ToggleMenuFlyoutItem, Windows.UI.Xaml.Controls.MenuFlyoutSubItem
     styles:
       - CornerRadius=15
+  - target: MenuFlyoutItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - CornerRadius=15
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@Normal:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - Background@Disabled:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
+      - // Hover highlight pill for normal right-click / context menu options
+  - target: MenuFlyoutSubItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - CornerRadius=15
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@Normal:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - Background@SubMenuOpened:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Disabled:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
+      - // Hover highlight pill for expandable submenu options
+  - target: ToggleMenuFlyoutItem > Grid#LayoutRoot@CommonStates
+    styles:
+      - CornerRadius=15
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - Background:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@Normal:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.65" />
+      - Background@Pressed:=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="0.8" />
+      - Background@Disabled:=<SolidColorBrush Color="#00808080" Opacity="0.65" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.0" ScaleY="1.0" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.015" ScaleY="1.015" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.98" ScaleY="0.98" />
+      - // Hover highlight pill for toggle right-click options
   - target: ActionCenter.SeeMoreLessView#SeeMoreLessViewInstance > Button#SeeMoreLessButton > ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=10
