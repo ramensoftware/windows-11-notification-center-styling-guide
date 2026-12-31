@@ -35,7 +35,6 @@ The theme styles can also be imported manually. To do that, follow these steps:
 <summary>Content to import (click to expand)</summary>
 
 ```yaml
-theme: ''
 styleConstants:
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="1" /></LinearGradientBrush>
   - overlay=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
@@ -49,6 +48,7 @@ styleConstants:
   - GlassDark=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource MainGlassBg}" TintSaturation="1.5" TintLuminosityOpacity="0.1" />
   - ControlCenterGlass=<WindhawkBlur BlurAmount="5" TintColor="{ThemeResource ControlCenterGlassBg}" TintSaturation="1.5" TintLuminosityOpacity="0.15" />
   - GlassDarkBottomTray=<WindhawkBlur BlurAmount="11" TintColor="{ThemeResource TrayGlassBg}" TintSaturation="1.5" />
+  - L2HeaderGlass=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource TrayGlassBg}" TintSaturation="1.5" />
   - ExpandedControlBG=<WindhawkBlur BlurAmount="1" TintColor="{ThemeResource ExpandedSectionBg}" />
   - TurnedOnBg=<SolidColorBrush Color="{ThemeResource AccentColor}" Opacity="1" />
   - TurnedOffBg=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ToggleOffBg}" TintSaturation="1.5" />
@@ -66,7 +66,7 @@ styleConstants:
   - MediaArtSize=(max(122,min(168,$MediaW*0.372)))
   - MediaArtRadius=(max(16,min(26,$MediaCardRadius-14)))
   - MediaArtLeft=(max(-18,min(-8,-($MediaW*0.033))))
-  - MediaRightColX=($MediaArtLeft+$MediaArtSize+max(12,min(18,$MediaW*0.039)))
+  - MediaRightColX=(MediaArtW==0?0:$MediaArtLeft+$MediaArtSize+max(12,min(18,$MediaW*0.039)))
   - MediaRightEdge=(max(-20,min(-10,-($MediaW*0.039))))
   - MediaAppTop=(max(4,min(10,$MediaH*0.035)))
   - MediaTextTop=(max(24,min(36,$MediaH*0.163)))
@@ -95,7 +95,9 @@ controlStyles:
   - target: ActionCenter.NotificationListView#MainListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
     styles:
       - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
-      - // Smoothly shifts remaining notifications when one is dismissed
+      - AreStickyGroupHeadersEnabled=False
+      - Margin=0,{{TopBannerH==``?68:max(58,min(95,TopBannerH+18))}},0,12
+      - // Smoothly shifts remaining notifications and offsets initial items below the floating top banner
   - target: Windows.UI.Xaml.Controls.ContentPresenter
     styles:
       - BorderThickness=0
@@ -136,11 +138,21 @@ controlStyles:
   - target: Grid#NotificationCenterTopBanner
     styles:
       - Background:=$GlassDarkBottomTray
-      - CornerRadius=25.5
+      - CornerRadius=24
       - Margin=10,10,10,5
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1.2,1,1.2,1
+      - ActualHeight=>TopBannerH
+      - Canvas.ZIndex=10
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
       - // Top "Notification" heading at very top of notification panel
+  - target: ActionCenter.NotificationCenterView#NotificationCenterView
+    styles:
+      - Grid.Row=0
+      - Grid.RowSpan=3
+      - Canvas.ZIndex=-1
+      - // Extends NotificationCenterView behind the floating top banner pill inside NotificationCenterGrid
   - target: Button#ClearAll
     styles:
       - AccessKey=x
@@ -320,12 +332,12 @@ controlStyles:
   - target: Button#VerbButton
     styles:
       - ActualHeight=>VerbHyt
-  - target: Button#VerbButton > ContentPresenter#ContentPresenter
+  - target: Button#VerbButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius={{ max(17, min(34, VerbHyt * 0.5)) }}
       - Background:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.5" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource VerbButtonHoverBg}" />
-      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource VerbButtonHoverBg}" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.65" />
+      - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.7" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - MinHeight=40
@@ -336,14 +348,14 @@ controlStyles:
   - target: ActionCenter.MultiLineTextBox#Edit > Grid@CommonStates > Border#BorderElement
     styles:
       - CornerRadius=16
-      - Background@Normal:=<WindhawkBlur BlurAmount="12" TintColor="#40303030" TintSaturation="1.5" />
-      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="#50404040" TintSaturation="1.5" />
-      - Background@Focused:=<WindhawkBlur BlurAmount="12" TintColor="#60202020" TintSaturation="1.5" />
-      - Background@Disabled:=<WindhawkBlur BlurAmount="12" TintColor="#25303030" TintSaturation="1.5" />
+      - Background@Normal:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ReplyBoxBg}" TintSaturation="1.5" />
+      - Background@PointerOver:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ReplyBoxBgHover}" TintSaturation="1.5" />
+      - Background@Focused:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ReplyBoxBgFocused}" TintSaturation="1.5" />
+      - Background@Disabled:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource ReplyBoxBgDisabled}" TintSaturation="1.5" />
       - BorderThickness=1
-      - BorderBrush@Normal:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#49D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#49C1C1C1" Offset="1" /></LinearGradientBrush>
-      - BorderBrush@PointerOver:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#79D3D3D3" Offset="0.0" /><GradientStop Color="#50252525" Offset="0.28" /><GradientStop Color="#50191919" Offset="0.4" /><GradientStop Color="#50191919" Offset="0.6" /><GradientStop Color="#50252525" Offset="0.72" /><GradientStop Color="#79C1C1C1" Offset="1" /></LinearGradientBrush>
-      - BorderBrush@Focused:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#90FFFFFF" Offset="0.0" /><GradientStop Color="#70202020" Offset="0.35" /><GradientStop Color="#70202020" Offset="0.65" /><GradientStop Color="#90FFFFFF" Offset="1" /></LinearGradientBrush>
+      - BorderBrush@Normal:=$SoftButtonBorder
+      - BorderBrush@PointerOver:=$GlassButtonBorder
+      - BorderBrush@Focused:=$PillButtonBorder
       - // Bg & border of "Type a reply" box inside notifications
   - target: ActionCenter.EditView > Grid#MainGrid > Button#BuddyButton
     styles:
@@ -357,8 +369,7 @@ controlStyles:
       - Background@Pressed:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource AccentColor}" TintOpacity="0.7"/>
       - Background@Disabled:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource ClearAllDisabledBg}" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
-      - BorderThickness=12
-      - Padding:=4,-1,4,0
+      - BorderThickness=1
       - // Bg, border, etc of "Send" button
   - target: Grid#CalendarCenterGrid
     styles:
@@ -537,6 +548,35 @@ controlStyles:
     styles:
       - Visibility=1
       - // Previous button in the same "buttons that show current section (top/middle/bottom) of quick controls"
+  - target: ControlCenter.VolumeMixerList > * > Windows.UI.Xaml.Controls.Primitives.ToggleButton
+    styles:
+      - CornerRadius={{MixerBtnHyt==``?20:max(18,min(34,MixerBtnHyt*0.5))}}
+      - // Circular clip for Headphones & app mute buttons inside Volume mixer
+  - target: ControlCenter.VolumeMixerList > * > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter
+    styles:
+      - ActualHeight=>MixerBtnHyt
+      - CornerRadius={{MixerBtnHyt==``?20:max(18,min(34,MixerBtnHyt*0.5))}}
+      - Background:=$ActionCenterButton
+      - BorderThickness=1
+      - BorderBrush:=$GlassButtonBorder
+      - // Frosted circular glass button for Headphones & app icons next to Volume mixer sliders
+  - target: ControlCenter.VolumeMixerList > StackPanel > Grid > Button
+    styles:
+      - CornerRadius={{MixerGearHyt==``?18:max(14,min(28,MixerGearHyt*0.5))}}
+      - // Circular clip for Settings gear button next to "Volume mixer"
+  - target: ControlCenter.VolumeMixerList > StackPanel > Grid > Button > ContentPresenter#ContentPresenter
+    styles:
+      - ActualHeight=>MixerGearHyt
+      - CornerRadius={{MixerGearHyt==``?18:max(14,min(28,MixerGearHyt*0.5))}}
+      - Background:=$ActionCenterButton
+      - BorderThickness=1
+      - BorderBrush:=$SoftButtonBorder
+      - // Frosted circular glass button for Settings gear next to "Volume mixer"
+  - target: ControlCenter.VolumeMixerList > StackPanel > Grid > Button > ContentPresenter#ContentPresenter > Windows.UI.Xaml.Controls.FontIcon
+    styles:
+      - RenderTransform:=<ScaleTransform ScaleX="1.5" ScaleY="1.5" />
+      - RenderTransformOrigin=0.5,0.5
+      - // Volume mixer settings gear icon
   - target: Windows.UI.Xaml.Controls.Grid#SliderContainer
     styles:
       - Margin=0,-4,0,0
@@ -668,23 +708,25 @@ controlStyles:
   - target: QuickActions.ControlCenter.AccessibleWindow#PageWindow > ContentPresenter > Grid#FullScreenPageRoot
     styles:
       - Background:=Transparent
-  - target: QuickActions.ControlCenter.AccessibleWindow#PageWindow > ContentPresenter > Grid#FullScreenPageRoot > ContentPresenter#PageHeader
+  - target: Windows.UI.Xaml.Controls.ContentPresenter#PageHeader
     styles:
-      - Background:=$overlay
-      - CornerRadius=$CR2
-      - Margin=7,7,7,7
+      - Background:=$L2HeaderGlass
+      - CornerRadius=25.5
+      - Margin=10,10,10,0
+      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.2" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.5" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.8" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
+      - BorderThickness=1.2,1,1.2,1
+      - ActualHeight=>L2HeaderH
+      - Canvas.ZIndex=10
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - // Floating frosted top pill for expanded quick settings pages
   - target: Windows.UI.Xaml.Controls.ContentPresenter#PageHeader > Windows.UI.Xaml.Controls.Border
     styles:
       - Background=Transparent
       - BorderThickness=0
-  - target: Windows.UI.Xaml.Controls.ContentPresenter#PageHeader
-    styles:
-      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource TopGlassSheenBright}" Offset="0" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.07" /><GradientStop Color="{ThemeResource TopGlassSheenSoft}" Offset="0.13" /><GradientStop Color="#00000000" Offset="0.7" /><GradientStop Color="#00000000" Offset="1" /></LinearGradientBrush>
-      - // Makes the upper tray of expanded section of quick settings transparent
   - target: Windows.UI.Xaml.Controls.Button#BackButton
     styles:
       - CornerRadius=25
-      - Margin=17,6,8,2
       - // back button that you press when you want to exit the expanded sections of each quick setting
   - target: Windows.UI.Xaml.Controls.Button#BackButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
@@ -782,19 +824,63 @@ controlStyles:
   - target: ContentPresenter#PageContent
     styles:
       - Background:=Transparent
-      - // Bottom layer that holds everything (except upper tray) inside expanded sections of all Wifi, Bluetooth, cast, accessibility, project, select a sound output; it's beneath "ContentPresenter#PageContent > Grid > Border",
+      - Grid.Row=0
+      - Grid.RowSpan=3
+      - Canvas.ZIndex=-1
+      - // Extends expanded page content behind the floating top header pill
   - target: ContentPresenter#PageContent > Grid > Border
     styles:
       - Background:=$ExpandedControlBG
-      - CornerRadius=20
-      - Margin=8,0,8,0
-      - // The very inner top layer inside expanded wifi & bluetooth sections that holds content/names of wifis available & bluetooth devices available
+      - CornerRadius=45
+      - Margin=0
+      - Grid.Row=0
+      - Grid.RowSpan=3
+      - Canvas.ZIndex=-1
+      - // Extends Wi-Fi, Bluetooth, Cast, Project, Power, Sound lists behind the bottom footer
   - target: ScrollViewer#ListContent
     styles:
       - Background:=$ExpandedControlBG
-      - CornerRadius=20
-      - Margin=8,0,8,0
-      - // The very inner top layer inside expanded section of Accessibility that holds content/names of everything & every toggle
+      - CornerRadius=45
+      - Margin=0
+      - Grid.Row=0
+      - Grid.RowSpan=3
+      - Canvas.ZIndex=-1
+      - // Extends Accessibility list behind the bottom footer
+  - target: ContentPresenter#PageContent > Grid > Grid
+    styles:
+      - Background=Transparent
+      - BorderThickness=0
+      - Canvas.ZIndex=10
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - // Floats Wi-Fi/Project/Power bottom footer above scrolling list and removes its 1px border
+  - target: ContentPresenter#PageContent > Grid > Grid > Border, ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border
+    styles:
+      - Background=Transparent
+      - BorderThickness=0
+      - // Removes any remaining 1px top divider line on L2 bottom footers
+  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer, Border#WADFeatureFooter
+    styles:
+      - Canvas.ZIndex=10
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - // Floats Bluetooth, Accessibility, Cast bottom footers above scrolling list
+  - target: ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > StackPanel, ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > Grid, ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsControl, ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter > StackPanel, ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter > Grid, ContentPresenter#PageContent > Grid > Border > * > Border > ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
+    styles:
+      - Margin=0,{{L2HeaderH==``?68:max(58,min(95,L2HeaderH+16))}},0,{{L2HeaderH==``?60:max(50,min(85,L2HeaderH+8))}}
+      - // Offsets initial top/bottom scroll items across Wi-Fi, Bluetooth, Accessibility, Power & Battery
+  - target: ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter > * > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
+    styles:
+      - Margin=0
+      - // Resets nested inner ListViews in Bluetooth & Cast so sections stay tightly spaced
+  - target: DevicesFlowUI.View.NoKeyboardFocusListView#displayTopologyList > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
+    styles:
+      - Margin=0,{{L2HeaderH==``?68:max(58,min(95,L2HeaderH+16))}},0,{{L2HeaderH==``?60:max(50,min(85,L2HeaderH+8))}}
+      - // Offsets Project's displayTopologyList items below the floating pill while keeping under-pill scroll bleed
+  - target: DevicesFlowUI.ConnectableDevicesControl#ConnectableDevicesControl > ContentControl#ConnectableDevicesContentControl > ContentPresenter > Grid > StackPanel[2]
+    styles:
+      - Margin=0,{{L2HeaderH==``?64:max(54,min(90,L2HeaderH+12))}},0,0
+      - // Pushes Cast's "Available displays" header below the floating top pill without affecting Bluetooth's scroller
   - target: NetworkUX.View.SettingsListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
@@ -899,6 +985,7 @@ controlStyles:
       - // Large sharp square album artwork anchored on the left (concentric radius inside card)
   - target: Windows.UI.Xaml.Controls.Grid#ThumbnailImage > Windows.UI.Xaml.Controls.Border
     styles:
+      - ActualWidth=>MediaArtW
       - CornerRadius={{$MediaArtRadius}}
   - target: ContentPresenter#Content > StackPanel > TextBlock#TitleText
     styles:
@@ -954,7 +1041,7 @@ controlStyles:
       - CornerRadius={{$MediaPillRadius}}
       - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource MediaPillBg}" TintSaturation="1.5" />
       - BorderThickness=1.2,1,1.2,1
-      - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#60D3D3D3" Offset="0.0" /><GradientStop Color="#60505050" Offset="0.28" /><GradientStop Color="#60202020" Offset="0.4" /><GradientStop Color="#60202020" Offset="0.6" /><GradientStop Color="#60505050" Offset="0.72" /><GradientStop Color="#60D3D3D3" Offset="1" /></LinearGradientBrush>
+      - BorderBrush:=$GlassButtonBorder
       - // Unified frosted pill container wrapping Previous, Play/Pause, and Next
   - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView > Windows.UI.Xaml.Controls.ItemsPresenter > Windows.UI.Xaml.Controls.StackPanel > Windows.UI.Xaml.Controls.ListViewItem
     styles:
@@ -977,9 +1064,11 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#PreviousButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Foreground:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" />
+      - Foreground@Disabled:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" Opacity="0.4" />
       - Background@Normal:=Transparent
       - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.16" />
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.26" />
+      - Background@Disabled:=Transparent
       - BorderThickness=0
       - CornerRadius={{$MediaSideBtn*0.5}}
       - Width={{$MediaSideBtn}}
@@ -1015,9 +1104,11 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Primitives.RepeatButton#NextButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - Foreground:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" />
+      - Foreground@Disabled:=<SolidColorBrush Color="{ThemeResource MediaControlIconFg}" Opacity="0.4" />
       - Background@Normal:=Transparent
       - Background@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.16" />
       - Background@Pressed:=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.26" />
+      - Background@Disabled:=Transparent
       - BorderThickness=0
       - CornerRadius={{$MediaSideBtn*0.5}}
       - Width={{$MediaSideBtn}}
@@ -1252,8 +1343,14 @@ themeResourceVariables:
   - NotificationGroupHeaderBg@Light=#52F5F5F5
   - NotificationCardBg@Dark=#80303030
   - NotificationCardBg@Light=#7AFFFFFF
-  - VerbButtonHoverBg@Dark=#90AFAFAF
-  - VerbButtonHoverBg@Light=#4D3C3C43
+  - ReplyBoxBg@Dark=#40303030
+  - ReplyBoxBg@Light=#66FFFFFF
+  - ReplyBoxBgHover@Dark=#50404040
+  - ReplyBoxBgHover@Light=#80FFFFFF
+  - ReplyBoxBgFocused@Dark=#60202020
+  - ReplyBoxBgFocused@Light=#A6FFFFFF
+  - ReplyBoxBgDisabled@Dark=#25303030
+  - ReplyBoxBgDisabled@Light=#33FFFFFF
   - SliderThumbBg@Dark=#2A0F0F0F
   - SliderThumbBg@Light=#B3FFFFFF
   - MediaPillBg@Dark=#40909090
