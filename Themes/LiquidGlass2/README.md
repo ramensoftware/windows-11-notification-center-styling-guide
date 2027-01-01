@@ -9,7 +9,7 @@
 ## Notification Center
 
 ![Control Center](screenshotcontrolcenter.png)
-![Redesigned Media Player](screenshotRededignedMediaPlayer.png)
+![Redesigned Media Player](screenshotRedesignedMediaPlayer.png)
 ![Notification Center](screenshotnotificationcenter.png)
 ![Empty / DND Notification Center](screenshotdndnotificationcenter.png)
 ![Notification Popups](screenshotnotifications.png)
@@ -38,7 +38,6 @@ The theme styles can also be imported manually. To do that, follow these steps:
 styleConstants:
   - BorderBrush=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.25" /><GradientStop Color="{ThemeResource FlyoutBorderEdge}" Offset="1" /></LinearGradientBrush>
   - overlay=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.2" />
-  - CR2=14
   - CR3=12
   - BorderThickness=0.3,1,0.3,1
   - ElementBG=<SolidColorBrush Color="{ThemeResource SystemChromeAltHighColor}" Opacity="0.5" />
@@ -65,7 +64,7 @@ styleConstants:
   - MediaCardRadius=(max(35,min(45,$MediaH*0.25)))
   - MediaArtSize=(max(122,min(168,$MediaW*0.372)))
   - MediaArtRadius=(max(16,min(26,$MediaCardRadius-14)))
-  - MediaArtLeft=(max(-18,min(-8,-($MediaW*0.033))))
+  - MediaArtLeft=(max(-12,min(4,(($MediaH-$MediaArtSize)*0.5)-26)))
   - MediaRightColX=(MediaArtW==0?0:$MediaArtLeft+$MediaArtSize+max(12,min(18,$MediaW*0.039)))
   - MediaRightEdge=(max(-20,min(-10,-($MediaW*0.039))))
   - MediaAppTop=(max(4,min(10,$MediaH*0.035)))
@@ -94,9 +93,9 @@ controlStyles:
       - // Menu item entrance animation inside right-click / "..." flyouts
   - target: ActionCenter.NotificationListView#MainListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
     styles:
-      - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
       - AreStickyGroupHeadersEnabled=False
-      - Margin=0,{{TopBannerH==``?68:max(58,min(95,TopBannerH+18))}},0,12
+      - Margin=0,{{DndTextVisibility==0?0:TopBannerH==``?68:max(58,min(95,TopBannerH+18))}},0,12
+      - ChildrenTransitions:=<TransitionCollection><EntranceThemeTransition IsStaggeringEnabled="True" FromHorizontalOffset="28" FromVerticalOffset="0" /><AddDeleteThemeTransition /><RepositionThemeTransition /></TransitionCollection>
       - // Smoothly shifts remaining notifications and offsets initial items below the floating top banner
   - target: Windows.UI.Xaml.Controls.ContentPresenter
     styles:
@@ -149,10 +148,15 @@ controlStyles:
       - // Top "Notification" heading at very top of notification panel
   - target: ActionCenter.NotificationCenterView#NotificationCenterView
     styles:
-      - Grid.Row=0
-      - Grid.RowSpan=3
+      - Grid.Row={{DndTextVisibility==0?2:0}}
+      - Grid.RowSpan={{DndTextVisibility==0?1:3}}
       - Canvas.ZIndex=-1
       - // Extends NotificationCenterView behind the floating top banner pill inside NotificationCenterGrid
+      - // Keeps it below the "Do not disturb is on" text when the text is shown
+  - target: Grid#DoNotDisturbSubtext
+    styles:
+      - Visibility=>DndTextVisibility
+      - // "Do not disturb is on" text under the top banner (0 = shown, 1 = hidden)
   - target: Button#ClearAll
     styles:
       - AccessKey=x
@@ -167,10 +171,14 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=$PillButtonBorder
       - CornerRadius=13
-      - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
-      - RenderTransformOrigin=0.5,0.5
       - Margin=5
       - Padding=7,2,7,3
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.15" ScaleY="1.15" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.2" ScaleY="1.22" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.1" ScaleY="1.1" />
       - // Controls Bg, border, etc of "Clear All" button at top of notification panel
   - target: Windows.UI.Xaml.Controls.Primitives.ToggleButton#DoNotDisturbButton
     styles:
@@ -189,8 +197,15 @@ controlStyles:
       - BorderThickness=1
       - BorderBrush:=$PillButtonBorder
       - CornerRadius=13
-      - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.18" />
       - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.28" ScaleY="1.26" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.11" ScaleY="1.1" />
+      - RenderTransform@Checked:=<ScaleTransform ScaleX="1.22" ScaleY="1.2" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.28" ScaleY="1.26" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="1.11" ScaleY="1.1" />
       - // Controls Bg, border, etc of "DND" button at Top of Notification Panel
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > TextBlock#NoNotificationsTextBlock
     styles:
@@ -234,15 +249,19 @@ controlStyles:
       - CornerRadius=15
       - Margin=0,0,4,0
       - // Three dots (...) button on toast notification popups
-  - target: Windows.UI.Xaml.Controls.Button#SettingsButton > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border#Border
+  - target: Windows.UI.Xaml.Controls.Button#SettingsButton > Windows.UI.Xaml.Controls.Grid@CommonStates > Windows.UI.Xaml.Controls.Border#Border
     styles:
       - CornerRadius=15
       - Margin=0
       - Background:=$ToastButton
       - BorderThickness=1
       - BorderBrush:=$GlassButtonBorder
-      - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.14" />
       - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.18" ScaleY="1.16" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.07" ScaleY="1.06" />
   - target: Windows.UI.Xaml.Controls.Button#DismissButton
     styles:
       - CornerRadius=15
@@ -257,8 +276,12 @@ controlStyles:
       - Background@Pressed:=<WindhawkBlur BlurAmount="11" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
       - BorderBrush:=$GlassButtonBorder
-      - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.14" />
       - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.12" ScaleY="1.1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.25" ScaleY="1.23" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.07" ScaleY="1.06" />
   - target: Grid#TitleGrid > Windows.UI.Xaml.Controls.Button#SettingsButton
     styles:
       - CornerRadius=15
@@ -341,6 +364,11 @@ controlStyles:
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
       - MinHeight=40
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
   - target: ActionCenter.MultiLineTextBox#Edit
     styles:
       - CornerRadius=16
@@ -370,6 +398,11 @@ controlStyles:
       - Background@Disabled:=<WindhawkBlur BlurAmount="0" TintColor="{ThemeResource ClearAllDisabledBg}" TintSaturation="1.5"/>
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.3" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.4
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
       - // Bg, border, etc of "Send" button
   - target: Grid#CalendarCenterGrid
     styles:
@@ -394,6 +427,8 @@ controlStyles:
       - Height=45
       - BorderBrush:=$SoftButtonBorder
       - BorderThickness=1
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
   - target: Windows.UI.Xaml.Controls.StackPanel#CalendarHeader
     styles:
       - Margin=6,2,0,0
@@ -411,27 +446,40 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
       - // Expand or collapse button in notification panel's bottom tray for expansion/collapse of full calender
-  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#HeaderButton > ContentPresenter#Text
+  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#HeaderButton > ContentPresenter#Text@CommonStates  
     styles:
       - CornerRadius=15
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.14" />
+      - RenderTransformOrigin=0.25,0.75
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.96" ScaleY="0.96" />
       - // "Month,Year" button inside expanded calender section
-  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#PreviousButton > ContentPresenter#Text
+  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#PreviousButton > ContentPresenter#Text@CommonStates
     styles:
       - Background:=$PillButton
       - CornerRadius=25
       - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
-      - RenderTransform:=<ScaleTransform ScaleX="1.05" ScaleY="1" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.14" />
       - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.02" ScaleY="1" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.02" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.06" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.96" ScaleY="0.95" />
       - // Previous button inside expanded section of calender
-  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#NextButton > ContentPresenter#Text
+  - target: CalendarView#CalendarControl > Border > Grid > Grid > Button#NextButton > ContentPresenter#Text@CommonStates
     styles:
       - Background:=$PillButton
       - CornerRadius=25
       - BorderBrush:=$PillButtonBorder
       - BorderThickness=1
-      - RenderTransform:=<ScaleTransform ScaleX="1.05" ScaleY="1" />
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.14" />
       - RenderTransformOrigin=0.5,0.5
+      - RenderTransform:=<ScaleTransform ScaleX="1.02" ScaleY="1" />
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1.02" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.06" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.96" ScaleY="0.95" />
       - // Next Button inside expanded section of calender
   - target: Windows.UI.Xaml.Controls.Grid#WeekDayNames
     styles:
@@ -454,10 +502,12 @@ controlStyles:
     styles:
       - Background:=$GlassDarkBottomTray
       - CornerRadius=24.5
-      - Margin=6,7,6,6
+      - Margin=6,7,6,7
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-  - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#DecreaseTimeButton > ContentPresenter#ContentPresenter
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+  - target: ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#DecreaseTimeButton > ContentPresenter#ContentPresenter
     styles:
       - Background:=$PillButton
       - CornerRadius=15
@@ -466,7 +516,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
       - // Decrease time button in focus time tray (which is already inside bottom tray of win+N popup)
-  - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#IncreaseTimeButton > ContentPresenter#ContentPresenter
+  - target: ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusStateGrid > Grid#FocusTimeSelector > Button#IncreaseTimeButton > ContentPresenter#ContentPresenter
     styles:
       - Background:=$PillButton
       - CornerRadius=15
@@ -475,7 +525,7 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.15" />
       - RenderTransformOrigin=0.5,0.5
       - // Increase time button in focus time tray (which is already inside bottom tray of win+N popup)
-  - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#CalendarCenterGrid > ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusControlGrid
+  - target: ActionCenter.ClockCalendarView#ClockCalendarView > Grid > Grid#CalendarSection > ActionCenter.FocusSessionControl#FocusSessionControl > Grid#FocusGrid > Grid > Grid#FocusControlGrid
     styles:
       - Background:=$PillButton
       - CornerRadius=14
@@ -501,14 +551,19 @@ controlStyles:
   - target: ControlCenter.PaginatedToggleButton#SplitL2Button
     styles:
       - CornerRadius=16
-  - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
+  - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=24
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=<LinearGradientBrush StartPoint="0.4,0" EndPoint="0.6,1"><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.3" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.45" /><GradientStop Color="{ThemeResource OuterPanelBorderMid}" Offset="0.55" /><GradientStop Color="{ThemeResource ElementBorderMid}" Offset="0.7" /><GradientStop Color="{ThemeResource ButtonBorderSoftEdge}" Offset="1" /></LinearGradientBrush>
-      - // Controls border & corner radius of button in action center like "Wifi", Bluetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project"
-  - target: ControlCenter.PaginatedToggleButton#ToggleButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
-    styles:
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.18" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+      - RenderTransform@Checked:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - Background@Normal:=$TurnedOffBg
       - Background@PointerOver:=$TurnedOffBg
       - Background@Pressed:=$TurnedOffBg
@@ -517,12 +572,17 @@ controlStyles:
       - Background@CheckedPointerOver:=$TurnedOnBg
       - Background@CheckedPressed:=$TurnedOnBg
       - Background@CheckedDisabled:=$TurnedOnBg
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,8
+      - // Controls border & corner radius of button in action center like "Wifi", Bluetooth, "Flight mode", "Accessibility", "Energy Saver", "Live captions", ""Night light", "Mobile hotspot", "Nearby sharing", "Cast", "Project" 
   - target: ControlCenter.PaginatedToggleButton#SplitL2Button > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
     styles:
       - CornerRadius=16
       - BorderThickness=$ElementBorderThickness
       - BorderBrush:=$ElementBorderBrush
       - Margin=3,6,4,6
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,12
       - // Controls corner radius & shape of ">" button beside wifi & bluetooth buttons in action center; when you click these button expanded section of wifi & bluetooth appear
   - target: ControlCenter.PaginatedToggleButton#SplitL2Button > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
@@ -534,6 +594,14 @@ controlStyles:
       - Background@CheckedPointerOver:=$TurnedOnBg
       - Background@CheckedPressed:=$TurnedOnBg
       - Background@CheckedDisabled:=$TurnedOnBg
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.18" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+      - RenderTransform@Checked:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@CheckedPointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@CheckedPressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
   - target: Microsoft.UI.Xaml.Controls.PipsPager#QuickActionsPager
     styles:
       - Visibility=0
@@ -593,19 +661,29 @@ controlStyles:
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$GlassButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,12
       - // Controls the bg, border, etc of brightness icon next to brightness slider
   - target: ScrollViewer > ScrollContentPresenter > Border > ControlCenter.ControlCenterPage > Grid#RootGrid > Grid#RootContent > Grid#ControlCenterRegion > ControlCenter.ControlCenterView#ControlCenterView > Grid#RootGrid > Grid#L1Grid > ContentControl#SlidersGroup > ContentPresenter > GridView#RootGridView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > GridViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root > ContentControl > ContentPresenter > ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter > Microsoft.UI.Xaml.Controls.AnimatedIcon
     styles:
-      - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.2" />
+      - RenderTransform:=<ScaleTransform ScaleX="1.19" ScaleY="1.19" />
       - RenderTransformOrigin=0.5,0.5
       - // Controls the volume speaker button next to volume slider
-  - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter
+  - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - ActualHeight=>VolButtonHyt
+      - Margin:=1.2,0,0,0
       - CornerRadius={{ max(20, min(34, VolButtonHyt * 0.5)) }}
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$GlassButtonBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,12
       - // Controls the bg, border, etc of volume speaker button next to volume slider (it's used to turn off/on sound with a click)
   - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalTrackRect
     styles:
@@ -629,12 +707,16 @@ controlStyles:
       - Height=26
       - Width=40
       - Margin=0,0,0,2
-  - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border
+  - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border@CommonStates
     styles:
       - CornerRadius=12
       - Background:=<WindhawkBlur BlurAmount="3" TintColor="{ThemeResource SliderThumbBg}" />
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
       - BorderThickness=1
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="1.2" ScaleY="0.96" />
       - // The thumb on volume/brightness slider in action center
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Windows.UI.Xaml.Controls.Border > Windows.UI.Xaml.Shapes.Ellipse#SliderInnerThumb
     styles:
@@ -647,13 +729,19 @@ controlStyles:
     styles:
       - CornerRadius=19
       - // Controls the "Select a sound output" button
-  - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Button#VolumeL2Button > ContentPresenter#ContentPresenter
+  - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Button#VolumeL2Button > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=19
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
-      - // Controls Bg & border of the "Select a sound output" button
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+      - Margin:=0,0,1.2,0
+      - // Controls Bg, border & animation of the "Select a sound output" button
   - target: Windows.UI.Xaml.Controls.ListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter#Root
     styles:
       - CornerRadius=15
@@ -668,12 +756,19 @@ controlStyles:
       - Margin=0
       - CornerRadius=18
       - // Battery Icon at bottom tray in action center
-  - target: Windows.UI.Xaml.Controls.Button[AutomationProperties.AutomationId=Microsoft.QuickAction.Battery] > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
+  - target: Windows.UI.Xaml.Controls.Button[AutomationProperties.AutomationId=Microsoft.QuickAction.Battery] > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=18
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
   - target: Windows.UI.Xaml.Controls.TextBlock#IconOutline
     styles:
       - FontSize=25
@@ -692,17 +787,24 @@ controlStyles:
       - Margin:=0,0,3,0
       - CornerRadius=18
       - // Controls Setting button at bottom tray in action center
-  - target: ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter
+  - target: ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=18
       - Padding=0
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - // Controls Bg, border, etc of Setting button at bottom tray in action center
   - target: Microsoft.UI.Xaml.Controls.AnimatedIcon#FooterButtonIcon
     styles:
-      - RenderTransform:=<ScaleTransform ScaleX="1.3" ScaleY="1.3" />
+      - RenderTransform:=<ScaleTransform ScaleX="1.2" ScaleY="1.2" />
       - RenderTransformOrigin=0.5,0.5
       - // Worked for height & width of setting icon
   - target: QuickActions.ControlCenter.AccessibleWindow#PageWindow > ContentPresenter > Grid#FullScreenPageRoot
@@ -719,7 +821,10 @@ controlStyles:
       - Canvas.ZIndex=10
       - Shadow:=<ThemeShadow />
       - Translation=0,0,32
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-50" FromVerticalOffset="-16" /></TransitionCollection>
+      - ContentTransitions:=<TransitionCollection><ContentThemeTransition HorizontalOffset="-20" VerticalOffset="-24" /></TransitionCollection>
       - // Floating frosted top pill for expanded quick settings pages
+      - // Transitions control floating pill's animations & ContentTransition controls animations of the inner header's like "Your Devices", "Available Devices" etc
   - target: Windows.UI.Xaml.Controls.ContentPresenter#PageHeader > Windows.UI.Xaml.Controls.Border
     styles:
       - Background=Transparent
@@ -728,14 +833,16 @@ controlStyles:
     styles:
       - CornerRadius=25
       - // back button that you press when you want to exit the expanded sections of each quick setting
-  - target: Windows.UI.Xaml.Controls.Button#BackButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
+  - target: Windows.UI.Xaml.Controls.Button#BackButton > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=25
-      - RenderTransform:=<ScaleTransform ScaleX="0.95" ScaleY="0.93" />
-      - RenderTransformOrigin=0.5,0.5
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="0.0" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.28" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.4" /><GradientStop Color="{ThemeResource ButtonBorderDarkCore}" Offset="0.6" /><GradientStop Color="{ThemeResource ButtonBorderMid}" Offset="0.72" /><GradientStop Color="{ThemeResource ButtonBorderBrightEdge}" Offset="1" /></LinearGradientBrush>
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="0.95" ScaleY="0.93" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1" ScaleY="0.98" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.92" ScaleY="0.9" />
       - // Control bg & borders of "Windows.UI.Xaml.Controls.Button#BackButton"
   - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
@@ -743,13 +850,21 @@ controlStyles:
       - CornerRadius=20
       - Padding=0
       - // "More Wi-Fi settings" button in Wifi's expanded section
-  - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid
+  - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid@CommonStates
     styles:
       - CornerRadius=21
       - Padding=11,3,11,4
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,16
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+      - // Controls Bg, border, shadow, animation of "More Wi-Fi settings" button in Wifi's expanded section
   - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#LeftFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
     styles:
       - FontSize=13
@@ -760,12 +875,19 @@ controlStyles:
       - Margin=0,0,10,0
       - Padding=0
       - // Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
-  - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter
+  - target: ContentPresenter#PageContent > Grid > Grid > ItemsControl#RightFooter > ItemsPresenter > StackPanel > ContentPresenter > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button#FooterButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - CornerRadius=18
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,32
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - // Bg & border for Speed test & Refresh buttons at bottom-right of Wi-Fi's expanded section
   - target: NetworkUX.View.SettingsListViewItem > * > StackPanel > StackPanel > Button[5], NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[1], NetworkUX.View.VPNPreCFE > StackPanel > StackPanel > Button, Button#MbbConnectButton, Button[AutomationProperties.AutomationId=ConnectCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonOk]
     styles:
@@ -781,6 +903,11 @@ controlStyles:
       - Background@Pressed:=$ExpandedControlBG
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.75
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - // Bg & border for the buttons above
   - target: NetworkUX.View.SettingsListViewItem > * > Button#CancelButton, NetworkUX.View.SettingsListViewItem > * > StackPanel > Grid > Button[2], Button#DisconnectButton, Button#MbbDisconnectButton, Button[AutomationProperties.AutomationId=ButtonDisconnect], Button[AutomationProperties.AutomationId=ButtonCancel], Button[AutomationProperties.AutomationId=CancelPairingCoordinatedSet], Button[AutomationProperties.AutomationId=ButtonRemoveDevice], Border#WADFeatureFooter > Grid > Button[2]
     styles:
@@ -796,6 +923,11 @@ controlStyles:
       - Background@Pressed:=<WindhawkBlur BlurAmount="12" TintColor="#D09A1B12" TintSaturation="1.5" />
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.75
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.04" ScaleY="1.04" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - // Bg & border for the buttons above (red on hover/press)
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button
     styles:
@@ -809,13 +941,20 @@ controlStyles:
       - CornerRadius=20
       - Padding=0
       - // "More cast settings" button in Cast's expanded section
-  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid
+  - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid@CommonStates, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid@CommonStates
     styles:
       - CornerRadius=21
       - Padding=11,3,11,4
       - Background:=$ActionCenterButton
       - BorderThickness=1
       - BorderBrush:=$SoftButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,16
+      - BackgroundTransition:=<BrushTransition Duration="0:0:0.15" />
+      - RenderTransformOrigin=0.5,0.5
+      - RenderTransform@Normal:=<ScaleTransform ScaleX="1" ScaleY="1" />
+      - RenderTransform@PointerOver:=<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
+      - RenderTransform@Pressed:=<ScaleTransform ScaleX="0.97" ScaleY="0.97" />
       - // Bg, Border, etc for "More Bluetooth/Accessibility/Project/Power settings" button in their expanded sections
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border > ItemsControl > ItemsPresenter > StackPanel > ContentPresenter > ContentControl > ContentPresenter > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock, Border#WADFeatureFooter > Grid > Button > Grid#RootGrid > ContentPresenter#Content > TextBlock
     styles:
@@ -827,7 +966,20 @@ controlStyles:
       - Grid.Row=0
       - Grid.RowSpan=3
       - Canvas.ZIndex=-1
+      - ContentTransitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-40" FromVerticalOffset="0" /></TransitionCollection>
       - // Extends expanded page content behind the floating top header pill
+  - target: ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter, ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter
+    styles:
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-10" FromVerticalOffset="0" /></TransitionCollection>
+      - // Slides only the inner L2 content horizontally without moving the glass backdrop or double-animating the footer
+  - target: ContentPresenter#PageContent > * > Windows.UI.Xaml.Controls.ListView, NetworkUX.View.SettingsListView, DevicesFlowUI.View.NoKeyboardFocusListView
+    styles:
+      - ItemContainerTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
+      - // Removes Windows' default bottom-up ListView item entrance while keeping smooth expand/collapse reflow
+  - target: ContentPresenter#PageContent > * > ItemsPresenter > ItemsStackPanel
+    styles:
+      - ChildrenTransitions:=<TransitionCollection><RepositionThemeTransition /></TransitionCollection>
+      - // Catches any other custom ListView subclass inside L2 pages
   - target: ContentPresenter#PageContent > Grid > Border
     styles:
       - Background:=$ExpandedControlBG
@@ -851,8 +1003,7 @@ controlStyles:
       - Background=Transparent
       - BorderThickness=0
       - Canvas.ZIndex=10
-      - Shadow:=<ThemeShadow />
-      - Translation=0,0,32
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-50" FromVerticalOffset="50" /></TransitionCollection>
       - // Floats Wi-Fi/Project/Power bottom footer above scrolling list and removes its 1px border
   - target: ContentPresenter#PageContent > Grid > Grid > Border, ContentPresenter#PageContent > Grid > ItemsControl#Footer > ItemsPresenter > StackPanel > ContentPresenter > Border
     styles:
@@ -862,8 +1013,7 @@ controlStyles:
   - target: ContentPresenter#PageContent > Grid > ItemsControl#Footer, Border#WADFeatureFooter
     styles:
       - Canvas.ZIndex=10
-      - Shadow:=<ThemeShadow />
-      - Translation=0,0,32
+      - Transitions:=<TransitionCollection><EntranceThemeTransition FromHorizontalOffset="-50" FromVerticalOffset="50" /></TransitionCollection>
       - // Floats Bluetooth, Accessibility, Cast bottom footers above scrolling list
   - target: ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > StackPanel, ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > Grid, ScrollViewer#ListContent > Border > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsControl, ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter > StackPanel, ContentPresenter#PageContent > Grid > Border > * > ScrollContentPresenter#ScrollContentPresenter > Grid, ContentPresenter#PageContent > Grid > Border > * > Border > ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel
     styles:
@@ -977,7 +1127,7 @@ controlStyles:
       - Grid.ColumnSpan=2
       - Width={{$MediaArtSize}}
       - Height={{$MediaArtSize}}
-      - CornerRadius={{$MediaArtRadius}}
+      - CornerRadius=0
       - HorizontalAlignment=Left
       - VerticalAlignment=Center
       - Margin={{$MediaArtLeft}},0,0,0
@@ -1042,6 +1192,8 @@ controlStyles:
       - Background:=<WindhawkBlur BlurAmount="12" TintColor="{ThemeResource MediaPillBg}" TintSaturation="1.5" />
       - BorderThickness=1.2,1,1.2,1
       - BorderBrush:=$GlassButtonBorder
+      - Shadow:=<ThemeShadow />
+      - Translation=0,0,8
       - // Unified frosted pill container wrapping Previous, Play/Pause, and Next
   - target: Windows.UI.Xaml.Controls.ListView#MediaButtonsListView > Windows.UI.Xaml.Controls.ItemsPresenter > Windows.UI.Xaml.Controls.StackPanel > Windows.UI.Xaml.Controls.ListViewItem
     styles:
@@ -1384,8 +1536,8 @@ themeResourceVariables:
   - ControlCenterGlassBg@Light=#2BFFFFFF
   - TrayGlassBg@Dark=#50404040
   - TrayGlassBg@Light=#4DF5F5F5
-  - ExpandedSectionBg@Dark=#4C1E1E1E
-  - ExpandedSectionBg@Light=#59F7F7F7
+  - ExpandedSectionBg@Dark=#391E1E1E
+  - ExpandedSectionBg@Light=#50D3D3D3
   - ToggleOffBg@Dark=#40909090
   - ToggleOffBg@Light=#2E787880
   - ActionCenterButtonBg@Dark=#40303030
