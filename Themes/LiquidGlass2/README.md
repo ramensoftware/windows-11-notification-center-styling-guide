@@ -221,7 +221,7 @@ controlStyles:
   - target: ActionCenter.NotificationListViewHeaderItem
     styles:
       - Margin=25,6,25,2
-      - CornerRadius=8
+      - CornerRadius=18
       - Height=35
       - // Control the height & width of the app name/heading of notifications inside notification panel
   - target: Windows.UI.Xaml.Controls.Grid#RootGrid > Windows.UI.Xaml.Controls.ContentPresenter#ContentPresenter
@@ -329,12 +329,12 @@ controlStyles:
   - target: Grid#GroupGrid > Windows.UI.Xaml.Controls.Button#DismissButton
     styles:
       - CornerRadius=15
-      - Margin=0
+      - Margin=-10,0,10,0
       - // Dismiss (X) button inside app group header pill
   - target: Grid#GroupGrid > Windows.UI.Xaml.Controls.Button#DismissButton > Windows.UI.Xaml.Controls.Grid@CommonStates > Windows.UI.Xaml.Controls.Border#Border
     styles:
       - CornerRadius=15
-      - Margin=-10,0,10,0
+      - Margin=0
       - Background:=$ToastButton
       - Background@PointerOver:=<WindhawkBlur BlurAmount="11" TintColor="#B5C42B1C" TintSaturation="1.5" />
       - Background@Pressed:=<WindhawkBlur BlurAmount="11" TintColor="#D09A1B12" TintSaturation="1.5" />
@@ -349,6 +349,10 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Border#FocusVisual
     styles:
       - CornerRadius=15
+  - target: Grid#GroupGrid > Windows.UI.Xaml.Controls.Button > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.Border > Windows.UI.Xaml.Controls.Border#FocusVisual
+    styles:
+      - Margin=-1
+      - // Keeps the focus ring of the buttons inside the app group header pill
   - target: ScrollViewer > ScrollContentPresenter > Border > Frame > ContentPresenter > ActionCenter.NotificationCenterPage > Grid#RootGrid > Grid#RootContent > Grid#NotificationCenterGrid > ActionCenter.NotificationCenterView#NotificationCenterView > Grid#MainGrid > ActionCenter.NotificationListView#MainListView > Border > ScrollViewer#ScrollViewer > Border#Root > Grid > ScrollContentPresenter#ScrollContentPresenter > ItemsPresenter > ItemsStackPanel > ActionCenter.NotificationListViewItem > Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter > ActionCenter.FlexibleItemView > Grid#MainGrid > Grid#ItemGrid > ActionCenter.NotificationContentView#NotificationContentView > Grid#ContentGrid > Grid#TitleGrid > ActionCenter.ExpandButtonView#ExpandButtonView > Button#ExpandButton > Grid > Border#Border > ContentPresenter#ContentPresenter > StackPanel
     styles:
       - Margin=10,1,0,0
