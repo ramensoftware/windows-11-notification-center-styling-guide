@@ -673,6 +673,9 @@ controlStyles:
       - RenderTransform:=<ScaleTransform ScaleX="1.19" ScaleY="1.19" />
       - RenderTransformOrigin=0.5,0.5
       - // Controls the volume speaker button next to volume slider
+  - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton
+    styles:
+      - CornerRadius=20
   - target: ControlCenter.AccessibleItemContainer > Grid#RootGrid > ContentControl#QuickActionContentControl > ContentPresenter > Grid > Windows.UI.Xaml.Controls.Primitives.ToggleButton > ContentPresenter#ContentPresenter@CommonStates
     styles:
       - ActualHeight=>VolButtonHyt
